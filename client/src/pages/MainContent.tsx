@@ -26,7 +26,7 @@ export default function MainContent() {
       <SidebarInset>
         <SiteHeader />
         <Routes>
-            <Route path="/home" element={<HomePage />} />
+            <Route path="/Home" element={<HomePage />} />
         </Routes>
       </SidebarInset>
     </SidebarProvider>

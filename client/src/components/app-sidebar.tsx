@@ -24,7 +24,7 @@ const data = {
   navMain: [
     {
       title: "Home",
-      url: "/home",
+      url: "/Home",
       icon: (
         <LayoutDashboardIcon
         />
