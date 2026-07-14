@@ -1,4 +1,5 @@
 import { AnimatedShinyText } from "@/components/ui/animated-shiny-text";
+import { InteractiveHoverButton } from "@/components/ui/interactive-hover-button";
 import { KineticText } from "@/components/ui/kinetic-text";
 import { LightRays } from "@/components/ui/light-rays";
 import { MorphingText } from "@/components/ui/morphing-text";
@@ -8,7 +9,10 @@ import { ScrollVelocityContainer, ScrollVelocityRow } from "@/components/ui/scro
 import Text3DFlip from "@/components/ui/text-3d-flip";
 import { TextAnimate } from "@/components/ui/text-animate";
 import { cn } from "@/lib/utils";
-import { ArrowRightIcon } from "lucide-react";
+import Apartment from "@/assets/Apartment.png"
+import { ArrowRightIcon, Brain, CheckCircle, CheckCircle2, CloudCheck, ShieldCheck } from "lucide-react";
+import { motion } from "framer-motion";
+import { PulsatingButton } from "@/components/ui/pulsating-button";
 
 export default function HomePage(){
     return (
@@ -44,13 +48,50 @@ export default function HomePage(){
     </Text3DFlip>
         <KineticText className="text-start text-lg font-medium md:text-xl text-gray-600" text="Skip brokers, avoid scams, and discover verified PGs and apartments through intelligent AI recommendations tailored to your needs." />
         <div className="flex items-center gap-4">
-
+            <InteractiveHoverButton>Try AI Assistant</InteractiveHoverButton>
+            <PulsatingButton variant="ripple" duration="1.5s" distance="8px">Explore Stays</PulsatingButton>
+        </div>
+        <div className="flex items-center gap-8 justify-between">
+            <div className="flex items-center gap-2">
+                <CheckCircle2 className="size-5 text-indigo-500" />
+                <Brain className="size-4 text-indigo-500" />
+                <TextAnimate animation="slideLeft" by="character">
+      AI Powered
+    </TextAnimate>
+            </div>
+            <div className="flex items-center gap-2">
+                <CheckCircle2 className="size-5 text-indigo-500" />
+                <ShieldCheck className="size-4 text-indigo-500" />
+                <TextAnimate animation="slideLeft" by="character">
+      Verified Listings
+    </TextAnimate>
+            </div>
+            <div className="flex items-center gap-2">
+                <CheckCircle2 className="size-5 text-indigo-500" />
+                <CloudCheck className="size-4 text-indigo-500" />
+                <TextAnimate animation="slideLeft" by="character">
+      No Brokers
+    </TextAnimate>
+            </div>
         </div>
             </div>
             <div className="w-full">
-
+                <motion.img
+  src={Apartment}
+  alt="Apartment"
+  className="w-full h-full object-cover"
+  animate={{
+    y: [0, -15, 0],
+    rotate: [0, 1, 0, -1, 0],
+  }}
+  transition={{
+    duration: 5,
+    repeat: Infinity,
+    ease: "easeInOut",
+  }}
+/>
             </div>
-            <LightRays color="rgba(160, 210, 255, 0.7)" blur={100} speed={0.2} />
+            <LightRays color="rgba(160, 210, 255, 0.7)" blur={100} speed={0.024} />
         </div>
         
         <ProgressiveBlur position="bottom" height="40%" />
