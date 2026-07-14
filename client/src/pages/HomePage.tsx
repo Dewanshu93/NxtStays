@@ -91,7 +91,7 @@ export default function HomePage(){
   }}
 />
             </div>
-            <LightRays color="rgba(160, 210, 255, 0.7)" blur={100} speed={0.024} />
+            <LightRays color="rgba(160, 210, 255)" blur={10} length="70vh" speed={14} count={7}/>
         </div>
         
         <ProgressiveBlur position="bottom" height="40%" />

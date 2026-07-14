@@ -31,8 +31,8 @@ const data = {
       ),
     },
     {
-      title: "Lifecycle",
-      url: "#",
+      title: "Explore Stays",
+      url: "/explore-stays",
       icon: (
         <ListIcon
         />

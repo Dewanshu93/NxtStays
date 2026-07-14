@@ -25,10 +25,11 @@ export function NavMain({
         <SidebarMenu>
           {items.map((item) => {
             const active = location.pathname === item.url;
+            console.log(location.pathname, item.url, active);
             return (
             <SidebarMenuItem key={item.title}>
               <SidebarMenuButton className={clsx(
-            active && "bg-primary text-primary-foreground"
+            active && "bg-primary hover:bg-gray-200 text-primary-foreground"
           )} tooltip={item.title} render={<a href={item.url} />}>
                 {item.icon}
                 <span>{item.title}</span>

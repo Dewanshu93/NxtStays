@@ -11,6 +11,7 @@ import {
 import data from "@/app/dashboard/data.json"
 import { Route, Routes } from "react-router-dom"
 import HomePage from "./HomePage"
+import ExploreStaysPage from "./ExploreStaysPage"
 
 export default function MainContent() {
   return (
@@ -27,6 +28,7 @@ export default function MainContent() {
         <SiteHeader />
         <Routes>
             <Route path="/Home" element={<HomePage />} />
+            <Route path="/explore-stays" element={<ExploreStaysPage />} />
         </Routes>
       </SidebarInset>
     </SidebarProvider>
