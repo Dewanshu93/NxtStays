@@ -1,0 +1,143 @@
+NxtStays AI Accommodation Finder — Complete Knowledge Base
+
+ABOUT NXTSTAYS
+
+NxtStays is an AI-powered accommodation discovery platform designed for
+students, working professionals, families, interns, remote workers, and
+anyone relocating to a new city.
+
+The platform helps users discover verified accommodations based on
+lifestyle, workplace location, budget, commute, safety, and personal
+preferences.
+
+It aims to eliminate broker charges, fake listings, wasted property
+visits, safety concerns, hidden costs, poor locality selection, and long
+daily commutes.
+
+WHO CAN USE NXTSTAYS
+
+-   Students
+-   Working Professionals
+-   Families
+-   Interns
+-   Remote Workers
+-   Freshers
+-   Business Travelers
+-   Couples
+-   Women
+-   Senior Citizens
+-   International Students
+
+ACCOMMODATION TYPES
+
+-   PG
+-   Co-Living
+-   Hostel
+-   Studio Apartment
+-   1/2/3 BHK
+-   Independent House
+-   Shared Apartment
+-   Villa
+-   Serviced Apartment
+-   Corporate Housing
+-   Short-Term Rental
+-   Long-Term Rental
+
+AI RECOMMENDATION PARAMETERS
+
+Office Location, College Location, Budget, Preferred Locality, Commute
+Time, Transport, Gender, Family Size, Food Preference, Lifestyle, Night
+Shift, Pet Friendly, Smoking Preference, Furnishing, Sharing Preference,
+Parking, Gym, WiFi, Power Backup, AC, Laundry, Housekeeping, Lift,
+Security, Nearby Metro, Bus Stop, Hospital, Grocery, Restaurants,
+Shopping Mall, Work From Home Setup, Balcony, Natural Light, Quiet
+Environment.
+
+PROPERTY DETAILS
+
+Property Name, Property Type, Address, City, Locality, Google Maps
+Location, Rent, Deposit, Maintenance, Brokerage, Availability, Lease
+Duration, Description, Photos, Videos, Virtual Tour, Bedrooms,
+Bathrooms, Furnishing, Parking, Internet, Water, Electricity, Lift,
+CCTV, Security, Pet Policy, Smoking Policy, Guest Policy.
+
+PG FACILITIES
+
+Meals, Laundry, Housekeeping, WiFi, Power Backup, Water, Security, CCTV,
+Gym, Kitchen, Refrigerator, Microwave, RO Water, Parking, Lift, Study
+Room, TV Lounge, Workspace.
+
+APARTMENT AMENITIES
+
+Swimming Pool, Gym, Clubhouse, Children’s Park, Jogging Track, Sports
+Courts, Community Hall, Garden, Security, Visitor Parking, EV Charging,
+CCTV, High-Speed Internet.
+
+SAFETY
+
+Crime Rate, Women’s Safety, Police Station, Hospitals, Street Lighting,
+CCTV, Flood Risk, Fire Safety.
+
+COMMUTE
+
+Distance to Office/College, Metro, Bus Stop, Railway Station, Airport,
+Travel Time, Cab Availability, Walkability.
+
+LOCALITY INFORMATION
+
+Restaurants, Cafes, Grocery Stores, Medical Shops, Hospitals, Banks,
+Parks, Schools, Colleges, Gyms, Fuel Stations.
+
+COST BREAKDOWN
+
+Rent, Deposit, Maintenance, Electricity, Water, Internet, Parking, Food,
+Brokerage, Cleaning, Registration, Total Monthly Cost.
+
+PAYMENT OPTIONS
+
+UPI, Cards, Net Banking, EMI, Auto Payment, Rent Receipts.
+
+RENTAL POLICIES
+
+Minimum Stay, Notice Period, Lock-in, Guest Rules, Pet Rules, Refund
+Policy, Cancellation Policy.
+
+DOCUMENTS REQUIRED
+
+Aadhaar, PAN, Passport, Driving License, Student/Employee ID, Offer
+Letter, Salary Slip, Bank Statement, Photos.
+
+MOVE-IN PROCESS
+
+Property Visit, Verification, Documents, Agreement, Deposit, Rent
+Payment, Key Collection.
+
+MOVE-OUT PROCESS
+
+Notice, Inspection, Bill Clearance, Deposit Refund, Key Return.
+
+AI CAPABILITIES
+
+Find accommodation, compare properties, estimate commute and monthly
+expenses, recommend safer localities, explain rental agreements, hidden
+costs, relocation checklist, moving tips, nearby facilities.
+
+COMMON QUESTIONS
+
+Best accommodation, PG near office, safest locality, furnished
+apartments, girls-only PG, pet-friendly homes, parking, WiFi, move-in
+date, deposit, documents.
+
+TRUST & VERIFICATION
+
+Verified Owners, Verified Documents, Verified Photos, Verified Reviews,
+Identity Verification.
+
+REVIEW SYSTEM
+
+Cleanliness, Food, Internet, Safety, Owner Behaviour, Maintenance,
+Noise, Overall Rating.
+
+EMERGENCY NUMBERS (India)
+
+112 Emergency 100 Police 101 Fire 108 Ambulance 1091 Women Helpline
