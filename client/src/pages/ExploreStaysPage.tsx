@@ -1,11 +1,17 @@
+import { properties } from "@/data/content"
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter,  CardHeader, CardTitle } from "@/components/ui/card";
+import { DiaTextReveal } from "@/components/ui/dia-text-reveal";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { MagicCard } from "@/components/ui/magic-card";
+import { ProgressiveBlur } from "@/components/ui/progressive-blur";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { LocateIcon, Map } from "lucide-react";
+
 
 
 const cities = [
@@ -44,7 +50,9 @@ const movein = [
 
 export default function ExploreStaysPage(){
     return (
-        <div className="flex flex-col items-center justify-start h-full w-full p-6">
+        <ScrollArea className="h-screen w-full">
+          <div>
+            <div className="flex flex-col items-center justify-start h-full w-full p-6">
             
             <Card className="w-full border-none p-0 shadow-none">
       <MagicCard
@@ -160,5 +168,64 @@ export default function ExploreStaysPage(){
       </MagicCard>
     </Card>
         </div>
+        
+        <div className="flex flex-col items-center justify-start gap-4 w-full">
+          <Badge className="uppercase text-xs tracking-[0.08em] font-semibold text-gray-500 bg-transparent border border-gray-300 p-3 rounded-full">
+            Featured
+          </Badge>
+          <DiaTextReveal
+        className="text-4xl font-bold tracking-tight"
+        colors={["#f97316", "#eab308", "#22c55e", "#3b82f6", "#a855f7"]}
+        delay={0.35}
+        duration={2.4}
+        text="Handpicked properties, ready to move in"
+      />
+      <p className="text-center text-gray-600">
+        Every listing is verified by our team and rated by real residents.
+      </p>
+        </div>
+
+<div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full p-6">
+  {properties.map((property) => (
+    <MagicCard
+      key={property.id}
+      className="rounded-2xl"
+      gradientColor="#D9D9D955"
+    >
+      <img
+        src={property.image}
+        alt={property.title}
+        className="w-full h-48 object-cover rounded-t-2xl"
+      />
+
+      <CardContent className="p-4">
+        <div className="flex items-center justify-between">
+          <h3 className="text-lg font-semibold">{property.title}</h3>
+
+          <Badge className="bg-indigo-100 text-indigo-800">
+            ⭐ {property.rating}
+          </Badge>
+        </div>
+
+        <p className="text-gray-600 text-xs">{property.location}</p>
+
+        <p className="text-gray-600">
+          {property.beds} Beds • {property.baths} Baths • {property.area}
+        </p>
+
+        <div className="flex items-center justify-between mt-2">
+          <p className="text-gray-800 font-bold">{property.price}</p>
+
+          <Button variant="secondary" size="sm">
+            View Details
+          </Button>
+        </div>
+      </CardContent>
+    </MagicCard>
+  ))}
+</div>
+          </div>
+        
+        </ScrollArea>
     )
 }
