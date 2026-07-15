@@ -14,6 +14,9 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 import { LayoutDashboardIcon, ListIcon, ChartBarIcon, FolderIcon, UsersIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, DatabaseIcon, FileChartColumnIcon, FileIcon, CommandIcon, House } from "lucide-react"
+import { useAuth } from "@/context/AuthContext"
+import { Button } from "./ui/button"
+import { Link } from "react-router-dom"
 
 const data = {
   user: {
@@ -173,7 +176,12 @@ const data = {
     },
   ],
 }
+
+
+
+
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const {user, loading}=useAuth();
   return (
     <Sidebar collapsible="offcanvas" {...props}>
       <SidebarHeader>
@@ -195,7 +203,19 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <NavSecondary items={data.navSecondary} className="mt-auto" />
       </SidebarContent>
       <SidebarFooter>
-        <NavUser user={data.user} />
+        {user ? (
+  <NavUser user={data.user} />
+) : (
+  <div className="space-y-2 p-2">
+    <Button asChild variant="outline" className="w-full">
+      <Link to="/login">Login</Link>
+    </Button>
+
+    <Button asChild className="w-full">
+      <Link to="/signup">Sign Up</Link>
+    </Button>
+  </div>
+)}
       </SidebarFooter>
     </Sidebar>
   )

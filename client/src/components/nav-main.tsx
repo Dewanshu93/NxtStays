@@ -24,7 +24,11 @@ export function NavMain({
       <SidebarGroupContent className="flex flex-col gap-2">
         <SidebarMenu>
           {items.map((item) => {
-            const active = location.pathname === item.url;
+            let active = location.pathname === item.url;
+
+            if (item.url === "/"){
+              active = true;
+            }
             console.log(location.pathname, item.url, active);
             return (
             <SidebarMenuItem key={item.title}>
