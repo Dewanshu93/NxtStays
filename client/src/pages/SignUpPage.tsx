@@ -47,7 +47,7 @@ export default function SignupPage() {
 
       toast.success("Welcome to NxtStays!");
 
-      navigate("/");
+      navigate("/Home");
     } catch (err: any) {
       toast.error(
         err.response?.data?.message || "Registration failed"

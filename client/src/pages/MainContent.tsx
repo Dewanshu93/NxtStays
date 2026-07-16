@@ -13,6 +13,7 @@ import { Route, Routes } from "react-router-dom"
 import HomePage from "./HomePage"
 import ExploreStaysPage from "./ExploreStaysPage"
 import LoginPage from "./LoginPage"
+import FloatingChatButton from "@/components/FloatingChatButton"
 
 export default function MainContent() {
   return (
@@ -32,6 +33,7 @@ export default function MainContent() {
             <Route path="/Home" element={<HomePage />} />
             <Route path="/explore-stays" element={<ExploreStaysPage />} />
         </Routes>
+        
       </SidebarInset>
     </SidebarProvider>
   )

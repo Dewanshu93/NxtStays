@@ -204,7 +204,15 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       </SidebarContent>
       <SidebarFooter>
         {user ? (
-  <NavUser user={data.user} />
+  <NavUser
+      user={{
+        name: user.name,
+        email: user.email,
+        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(
+          user.name
+        )}`,
+      }}
+    />
 ) : (
   <div className="space-y-2 p-2">
     <Button asChild variant="outline" className="w-full">

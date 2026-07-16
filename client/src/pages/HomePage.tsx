@@ -13,6 +13,7 @@ import Apartment from "@/assets/Apartment.png"
 import { ArrowRightIcon, Brain, CheckCircle, CheckCircle2, CloudCheck, ShieldCheck } from "lucide-react";
 import { motion } from "framer-motion";
 import { PulsatingButton } from "@/components/ui/pulsating-button";
+import FloatingChatButton from "@/components/FloatingChatButton";
 
 export default function HomePage(){
     return (
@@ -93,6 +94,7 @@ export default function HomePage(){
             </div>
             <LightRays color="rgba(160, 210, 255)" blur={10} length="70vh" speed={14} count={7}/>
         </div>
+        <FloatingChatButton />
         
         <ProgressiveBlur position="bottom" height="40%" />
         </ScrollArea>

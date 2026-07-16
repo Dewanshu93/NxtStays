@@ -42,7 +42,7 @@ export default function LoginPage() {
 
       toast.success("Welcome back!");
 
-      navigate("/");
+      navigate("/Home");
     } catch (err: any) {
       toast.error(err.response?.data?.message || "Login failed");
     } finally {
