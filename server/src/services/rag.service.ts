@@ -10,6 +10,7 @@ import { MongoDBAtlasVectorSearch } from "@langchain/mongodb";
 import { TextLoader } from "@langchain/classic/document_loaders/fs/text";
 import { RecursiveCharacterTextSplitter } from "@langchain/textsplitters";
 import { z } from "zod";
+import { ChatOpenAI } from "@langchain/openai";
 
 
 // --- MongoDB Native Client (for LangChain vector operations) ---
@@ -45,11 +46,11 @@ const getEmbeddings = () => {
 // ---- Vector Store ----
 const getVectorStore = async () => {
   const client = await getMongoClient();
-  const collection = client.db("edureach_db").collection("knowledge_docs");
+  const collection = client.db("nxtstays_db").collection("knowledge_docs");
 
   return new MongoDBAtlasVectorSearch(getEmbeddings(), {
     collection: collection as any,
-    indexName: "nxtstays_vector_index",
+    indexName: "vector_index",
     textKey: "text",
     embeddingKey: "embedding",
   });
@@ -96,7 +97,7 @@ export const initializeKnowledgeBase = async (): Promise<void> => {
   }
 
   // LOAD
-  const filePath = path.join(__dirname, "../../knowledge-base/server/knowledge-base/NxtStays_Knowledge_Base.txt");
+  const filePath = path.join(__dirname, "../../knowledge-base/NxtStays_Knowledge_Base.txt");
   const loader = new TextLoader(filePath);
   const docs = await loader.load();
   if (docs.length === 0) {
@@ -116,7 +117,7 @@ export const initializeKnowledgeBase = async (): Promise<void> => {
   // EMBED + STORE
   const vectorStore = new MongoDBAtlasVectorSearch(embeddings, {
     collection: collection as any,
-    indexName: "edureach_vector_index",
+    indexName: "vector_index",
     textKey: "text",
     embeddingKey: "embedding",
   });
@@ -161,10 +162,20 @@ export const getRAGResponse = async (question: string): Promise<string> => {
     const vectorStore = await getVectorStore();
     const retrieve = createRetrieveTool(vectorStore);
 
-    const model = new ChatGoogleGenerativeAI({
-      model: "gemini-2.5-flash",
-      temperature: 0.7,
-    });
+    const model = new ChatOpenAI({
+  apiKey: process.env.OPENROUTER_API_KEY,
+  model: "google/gemini-2.5-flash",
+  temperature: 0.7,
+  maxTokens: 1024,
+
+  configuration: {
+    baseURL: "https://openrouter.ai/api/v1",
+    defaultHeaders: {
+      "HTTP-Referer": "http://localhost:3000",
+      "X-Title": "NxtStays",
+    },
+  },
+});
 
     const agent = createAgent({
       model,

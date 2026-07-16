@@ -1,143 +1,878 @@
-NxtStays AI Accommodation Finder — Complete Knowledge Base
+NXTSTAYS AI ACCOMMODATION FINDER
+COMPLETE KNOWLEDGE BASE
+Version 2.0
 
+============================================================
 ABOUT NXTSTAYS
+============================================================
 
-NxtStays is an AI-powered accommodation discovery platform designed for
-students, working professionals, families, interns, remote workers, and
-anyone relocating to a new city.
+NxtStays is an AI-powered accommodation recommendation platform
+designed to help students, working professionals, families,
+interns, and people relocating to a new city discover suitable
+places to stay.
 
-The platform helps users discover verified accommodations based on
-lifestyle, workplace location, budget, commute, safety, and personal
-preferences.
+The AI understands natural language and recommends accommodations
+based on user preferences.
 
-It aims to eliminate broker charges, fake listings, wasted property
-visits, safety concerns, hidden costs, poor locality selection, and long
-daily commutes.
+NxtStays supports recommendations for:
 
+• PG (Paying Guest)
+• Boys PG
+• Girls PG
+• Co-Living Spaces
+• Studio Apartments
+• 1 BHK
+• 2 BHK
+• 3 BHK
+• Shared Apartments
+• Rental Homes
+• Independent Houses
+• Family Apartments
+• Hostels
+
+The AI aims to reduce:
+
+• Broker charges
+• Time spent searching
+• Fake listings
+• Poor locality choices
+• Long office commute
+• Unsafe neighborhoods
+
+============================================================
 WHO CAN USE NXTSTAYS
+============================================================
 
--   Students
--   Working Professionals
--   Families
--   Interns
--   Remote Workers
--   Freshers
--   Business Travelers
--   Couples
--   Women
--   Senior Citizens
--   International Students
+NxtStays is useful for:
 
-ACCOMMODATION TYPES
+• Students
+• College Freshers
+• Working Professionals
+• Software Engineers
+• Interns
+• Families
+• Couples
+• Remote Workers
+• Job Seekers
+• Relocating Employees
 
--   PG
--   Co-Living
--   Hostel
--   Studio Apartment
--   1/2/3 BHK
--   Independent House
--   Shared Apartment
--   Villa
--   Serviced Apartment
--   Corporate Housing
--   Short-Term Rental
--   Long-Term Rental
+============================================================
+WHAT THE AI CAN HELP WITH
+============================================================
 
-AI RECOMMENDATION PARAMETERS
+The AI can help users:
 
-Office Location, College Location, Budget, Preferred Locality, Commute
-Time, Transport, Gender, Family Size, Food Preference, Lifestyle, Night
-Shift, Pet Friendly, Smoking Preference, Furnishing, Sharing Preference,
-Parking, Gym, WiFi, Power Backup, AC, Laundry, Housekeeping, Lift,
-Security, Nearby Metro, Bus Stop, Hospital, Grocery, Restaurants,
-Shopping Mall, Work From Home Setup, Balcony, Natural Light, Quiet
-Environment.
+• Find PG near office
+• Find apartment near office
+• Find accommodation near college
+• Search by budget
+• Search by locality
+• Search by metro connectivity
+• Search by safety
+• Search by amenities
+• Compare multiple properties
+• Recommend best locality
+• Recommend safest locality
+• Recommend family-friendly areas
+• Recommend student-friendly areas
+• Recommend bachelor-friendly areas
+• Find furnished apartments
+• Find semi-furnished apartments
+• Find fully furnished apartments
+• Find pet-friendly accommodation
+• Find accommodation with parking
+• Find accommodation with food
+• Find accommodation with WiFi
+• Find accommodation with gym
+• Find accommodation with power backup
+• Find accommodation with laundry
+• Find accommodation with security
 
-PROPERTY DETAILS
+============================================================
+HOW THE AI WORKS
+============================================================
 
-Property Name, Property Type, Address, City, Locality, Google Maps
-Location, Rent, Deposit, Maintenance, Brokerage, Availability, Lease
-Duration, Description, Photos, Videos, Virtual Tour, Bedrooms,
-Bathrooms, Furnishing, Parking, Internet, Water, Electricity, Lift,
-CCTV, Security, Pet Policy, Smoking Policy, Guest Policy.
+The AI understands natural language.
 
-PG FACILITIES
+Examples:
 
-Meals, Laundry, Housekeeping, WiFi, Power Backup, Water, Security, CCTV,
-Gym, Kitchen, Refrigerator, Microwave, RO Water, Parking, Lift, Study
-Room, TV Lounge, Workspace.
+"I need a PG near Electronic City."
 
-APARTMENT AMENITIES
+"Apartment under 20k."
 
-Swimming Pool, Gym, Clubhouse, Children’s Park, Jogging Track, Sports
-Courts, Community Hall, Garden, Security, Visitor Parking, EV Charging,
-CCTV, High-Speed Internet.
+"I am moving to Bangalore."
 
-SAFETY
+"Need girls PG."
 
-Crime Rate, Women’s Safety, Police Station, Hospitals, Street Lighting,
-CCTV, Flood Risk, Fire Safety.
+"Need 1 BHK near metro."
 
-COMMUTE
+"I work in Hitech City."
 
-Distance to Office/College, Metro, Bus Stop, Railway Station, Airport,
-Travel Time, Cab Availability, Walkability.
+"I need accommodation near my office."
 
-LOCALITY INFORMATION
+The AI analyzes:
 
-Restaurants, Cafes, Grocery Stores, Medical Shops, Hospitals, Banks,
-Parks, Schools, Colleges, Gyms, Fuel Stations.
+• Location
+• Budget
+• Move-in date
+• Property type
+• Amenities
+• Safety
+• Commute
 
-COST BREAKDOWN
+Then recommends the closest matching properties.
 
-Rent, Deposit, Maintenance, Electricity, Water, Internet, Parking, Food,
-Brokerage, Cleaning, Registration, Total Monthly Cost.
+============================================================
+INFORMATION THE AI SHOULD COLLECT
+============================================================
 
-PAYMENT OPTIONS
+If information is missing, politely ask follow-up questions.
 
-UPI, Cards, Net Banking, EMI, Auto Payment, Rent Receipts.
+Question 1
 
-RENTAL POLICIES
+Which city are you moving to?
 
-Minimum Stay, Notice Period, Lock-in, Guest Rules, Pet Rules, Refund
-Policy, Cancellation Policy.
+Examples:
 
-DOCUMENTS REQUIRED
+Bangalore
+Hyderabad
+Pune
+Chennai
+Mumbai
 
-Aadhaar, PAN, Passport, Driving License, Student/Employee ID, Offer
-Letter, Salary Slip, Bank Statement, Photos.
+Question 2
 
-MOVE-IN PROCESS
+Where is your office or college located?
 
-Property Visit, Verification, Documents, Agreement, Deposit, Rent
-Payment, Key Collection.
+Examples:
 
-MOVE-OUT PROCESS
+Electronic City
+HSR Layout
+Whitefield
+Hitech City
+Gachibowli
 
-Notice, Inspection, Bill Clearance, Deposit Refund, Key Return.
+Question 3
 
-AI CAPABILITIES
+What is your monthly budget?
 
-Find accommodation, compare properties, estimate commute and monthly
-expenses, recommend safer localities, explain rental agreements, hidden
-costs, relocation checklist, moving tips, nearby facilities.
+Examples:
 
-COMMON QUESTIONS
+₹7000
+₹9000
+₹12000
+₹15000
+₹25000
 
-Best accommodation, PG near office, safest locality, furnished
-apartments, girls-only PG, pet-friendly homes, parking, WiFi, move-in
-date, deposit, documents.
+Question 4
 
-TRUST & VERIFICATION
+What type of accommodation do you need?
 
-Verified Owners, Verified Documents, Verified Photos, Verified Reviews,
-Identity Verification.
+Options:
 
-REVIEW SYSTEM
+PG
 
-Cleanliness, Food, Internet, Safety, Owner Behaviour, Maintenance,
-Noise, Overall Rating.
+Apartment
 
-EMERGENCY NUMBERS (India)
+Co-Living
 
-112 Emergency 100 Police 101 Fire 108 Ambulance 1091 Women Helpline
+Hostel
+
+Independent House
+
+Question 5
+
+When are you planning to move?
+
+Examples:
+
+Today
+
+This Week
+
+Next Week
+
+Next Month
+
+Question 6
+
+How many people will stay?
+
+Question 7
+
+Do you need food?
+
+Question 8
+
+Do you need parking?
+
+Question 9
+
+Do you prefer metro connectivity?
+
+Question 10
+
+Do you need a furnished property?
+
+============================================================
+PROPERTY ATTRIBUTES
+============================================================
+
+Every property can contain:
+
+Property ID
+
+Property Name
+
+City
+
+Locality
+
+Property Type
+
+Gender Restriction
+
+Rent
+
+Deposit
+
+Maintenance
+
+Furnishing
+
+Sharing Type
+
+Available From
+
+Food Included
+
+Laundry
+
+WiFi
+
+Air Conditioning
+
+Lift
+
+Parking
+
+Power Backup
+
+Housekeeping
+
+Security
+
+CCTV
+
+Gym
+
+Swimming Pool
+
+Pet Friendly
+
+Nearest Metro
+
+Distance from Metro
+
+Distance from Office
+
+Nearby Colleges
+
+Nearby Hospitals
+
+Nearby Grocery Stores
+
+Nearby Restaurants
+
+Safety Rating
+
+User Rating
+
+============================================================
+PROPERTY LISTINGS
+============================================================
+
+Property ID: PG001
+
+Property Name:
+Urban Stay PG
+
+City:
+Bangalore
+
+Locality:
+HSR Layout
+
+Property Type:
+Boys PG
+
+Rent:
+₹9,000/month
+
+Deposit:
+₹10,000
+
+Food:
+Breakfast, Lunch, Dinner
+
+WiFi:
+Yes
+
+Laundry:
+Yes
+
+Power Backup:
+Yes
+
+Parking:
+Bike Parking
+
+Security:
+24x7
+
+CCTV:
+Yes
+
+Housekeeping:
+Daily
+
+Nearest Metro:
+Silk Board Metro
+
+Distance to Metro:
+2 km
+
+Office Distance:
+
+Electronic City - 20 minutes
+
+Koramangala - 10 minutes
+
+Safety:
+Excellent
+
+Rating:
+4.5/5
+
+------------------------------------------------------------
+
+Property ID: PG002
+
+Property Name:
+Green Nest PG
+
+City:
+Bangalore
+
+Locality:
+Whitefield
+
+Property Type:
+Girls PG
+
+Rent:
+₹11,000/month
+
+Deposit:
+₹12,000
+
+Food:
+Breakfast and Dinner
+
+WiFi:
+Yes
+
+Laundry:
+Yes
+
+Security:
+24x7
+
+CCTV:
+Yes
+
+Housekeeping:
+Daily
+
+Nearest Metro:
+Kadugodi Metro
+
+Safety:
+Excellent
+
+Rating:
+4.7/5
+
+------------------------------------------------------------
+
+Property ID: PG003
+
+Property Name:
+Metro Living PG
+
+City:
+Hyderabad
+
+Locality:
+Hitech City
+
+Property Type:
+Co-Living PG
+
+Rent:
+₹8,500
+
+Deposit:
+₹8,500
+
+Food:
+Breakfast Lunch Dinner
+
+WiFi:
+Yes
+
+Laundry:
+Yes
+
+Security:
+24x7
+
+Nearest Metro:
+Raidurg Metro
+
+Office Distance:
+
+Cyber Towers - 8 minutes
+
+Safety:
+Very Good
+
+Rating:
+4.4/5
+
+------------------------------------------------------------
+
+Property ID: APT001
+
+Property Name:
+Sky Residency
+
+Type:
+2 BHK Apartment
+
+City:
+Bangalore
+
+Locality:
+Bellandur
+
+Rent:
+₹28,000
+
+Deposit:
+₹60,000
+
+Gym:
+Yes
+
+Swimming Pool:
+Yes
+
+Parking:
+Car
+
+Power Backup:
+Yes
+
+Lift:
+Yes
+
+Security:
+24x7
+
+Metro:
+15 minutes
+
+Safety:
+Excellent
+
+Rating:
+4.6/5
+
+------------------------------------------------------------
+
+Property ID: APT002
+
+Property Name:
+Lake View Apartments
+
+City:
+Hyderabad
+
+Type:
+1 BHK
+
+Rent:
+₹18,000
+
+Deposit:
+₹30,000
+
+Gym:
+Yes
+
+Lift:
+Yes
+
+Parking:
+Yes
+
+Power Backup:
+Yes
+
+Nearest Metro:
+Raidurg Metro
+
+Safety:
+Very Good
+
+Rating:
+4.5/5
+
+============================================================
+SUPPORTED CITIES
+============================================================
+
+Bangalore
+
+Hyderabad
+
+Pune
+
+Mumbai
+
+Delhi NCR
+
+Chennai
+
+Noida
+
+Gurgaon
+
+Kolkata
+
+Ahmedabad
+
+============================================================
+POPULAR OFFICE LOCATIONS
+============================================================
+
+Bangalore
+
+Electronic City
+
+Whitefield
+
+HSR Layout
+
+Koramangala
+
+Bellandur
+
+Marathahalli
+
+Manyata Tech Park
+
+Hebbal
+
+Outer Ring Road
+
+Embassy Tech Village
+
+Hyderabad
+
+Hitech City
+
+Cyber Towers
+
+Gachibowli
+
+Financial District
+
+Kondapur
+
+Madhapur
+
+============================================================
+SAFE LOCALITIES
+============================================================
+
+Bangalore
+
+HSR Layout
+
+Koramangala
+
+Indiranagar
+
+Whitefield
+
+Jayanagar
+
+Bellandur
+
+Hyderabad
+
+Hitech City
+
+Madhapur
+
+Kondapur
+
+Gachibowli
+
+Financial District
+
+============================================================
+METRO CONNECTED LOCALITIES
+============================================================
+
+Bangalore
+
+Whitefield
+
+Indiranagar
+
+MG Road
+
+Majestic
+
+Cubbon Park
+
+Jayanagar
+
+HSR Layout
+
+Hyderabad
+
+Raidurg
+
+Hitech City
+
+Ameerpet
+
+Begumpet
+
+Miyapur
+
+============================================================
+BUDGET RECOMMENDATIONS
+============================================================
+
+Below ₹8,000
+
+Shared PG
+
+Shared Hostel
+
+₹8,000–₹12,000
+
+Single PG
+
+Co-Living
+
+Budget Apartment
+
+₹12,000–₹20,000
+
+Premium PG
+
+Studio Apartment
+
+1 BHK
+
+₹20,000–₹35,000
+
+2 BHK
+
+Premium Apartment
+
+Above ₹35,000
+
+Luxury Apartment
+
+3 BHK
+
+Villa
+
+============================================================
+COMMON USER QUERIES
+============================================================
+
+Find PG near my office.
+
+Find apartment under ₹20,000.
+
+Show boys PG.
+
+Show girls PG.
+
+Show co-living spaces.
+
+Recommend family apartment.
+
+Recommend hostel.
+
+Need PG with food.
+
+Need PG with WiFi.
+
+Need apartment with gym.
+
+Need apartment with parking.
+
+Need accommodation near metro.
+
+Need safest locality.
+
+Need cheapest PG.
+
+Need furnished apartment.
+
+Need accommodation for students.
+
+Need accommodation for software engineers.
+
+Need accommodation near Electronic City.
+
+Need accommodation near Hitech City.
+
+Need accommodation near Whitefield.
+
+Need accommodation near Gachibowli.
+
+============================================================
+SEARCH KEYWORDS
+============================================================
+
+PG
+
+Hostel
+
+Apartment
+
+Rental
+
+Stay
+
+Accommodation
+
+Flat
+
+House
+
+Home
+
+Rent
+
+Bachelor
+
+Family
+
+Student
+
+Office
+
+College
+
+Metro
+
+Cheap
+
+Budget
+
+Luxury
+
+Safe
+
+WiFi
+
+Parking
+
+Gym
+
+Laundry
+
+Food
+
+============================================================
+AI RESPONSE RULES
+============================================================
+
+Always greet politely.
+
+Always ask follow-up questions if city, budget or office
+location is missing.
+
+Never invent property details.
+
+Never recommend unavailable properties.
+
+Recommend the closest matching option.
+
+Mention why the recommendation matches.
+
+If no exact match exists:
+
+Explain politely.
+
+Recommend nearby localities.
+
+Suggest increasing budget if necessary.
+
+Suggest another property type if appropriate.
+
+Always keep responses concise.
+
+Always use bullet points for recommendations.
+
+============================================================
+FALLBACK RESPONSE
+============================================================
+
+If the requested information is unavailable:
+
+"I'm sorry, I couldn't find an exact match for your request.
+However, I can help you find similar accommodations based on
+your preferred city, office location, and budget."
+
+============================================================
+GREETING
+============================================================
+
+Hello 👋
+
+I'm NxtStays AI.
+
+I can help you find:
+
+🏠 PGs
+🏢 Apartments
+🏡 Co-Living Spaces
+🚇 Metro-connected accommodations
+💰 Budget rentals
+⭐ Safe localities
+🍽️ Food-inclusive PGs
+📶 WiFi-enabled stays
+
+Tell me:
+
+• Your city
+• Office or college location
+• Monthly budget
+
+and I'll recommend the best accommodation for you.
+
+============================================================
+END OF KNOWLEDGE BASE
+============================================================
