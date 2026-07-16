@@ -10,7 +10,11 @@ import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
-import { LocateIcon, Map } from "lucide-react";
+import { ChevronDownIcon, LocateIcon, Map } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Calendar } from "@/components/ui/calendar";
+import React from "react";
+import { format } from "date-fns";
 
 
 
@@ -25,7 +29,7 @@ const cities = [
 ]
 
 const budget = [
-  { label: "Any Budget", value: null },
+  { label: "5k-50k", value: null },
   { label: "Under 10k", value: "Under 10k" },
   { label: "10k - 20k", value: "10k - 20k" },
   { label: "20k - 30k", value: "20k - 30k" },
@@ -33,22 +37,16 @@ const budget = [
 ]
 
 const type = [
-  { label: "Any Budget", value: null },
+  { label: "PG/Apartment", value: null },
   { label: "Under 10k", value: "Under 10k" },
   { label: "10k - 20k", value: "10k - 20k" },
   { label: "20k - 30k", value: "20k - 30k" },
   { label: "30k", value: "30k" },
 ]
 
-const movein = [
-  { label: "Any Budget", value: null },
-  { label: "Under 10k", value: "Under 10k" },
-  { label: "10k - 20k", value: "10k - 20k" },
-  { label: "20k - 30k", value: "20k - 30k" },
-  { label: "30k", value: "30k" },
-]
-
+ 
 export default function ExploreStaysPage(){
+  const [date, setDate] = React.useState<Date | undefined>(new Date())
     return (
         <ScrollArea className="h-screen w-full">
           <div>
@@ -139,21 +137,17 @@ export default function ExploreStaysPage(){
                         <Map className="size-5 text-indigo-500 bg-indigo-100 p-3 w-12 h-12 rounded-full" />
                         <div className="flex flex-col items-start justify-between w-full h-full gap-2">
                             <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">City</CardTitle>
-                            <Select items={movein}>
-      <SelectTrigger className="w-full border-0 bg-transparent">
-        <SelectValue />
-      </SelectTrigger>
-      <SelectContent>
-        <SelectGroup>
-          <SelectLabel>Cities</SelectLabel>
-          {movein.map((item) => (
-            <SelectItem key={item.value} value={item.value}>
-              {item.label}
-            </SelectItem>
-          ))}
-        </SelectGroup>
-      </SelectContent>
-    </Select>
+                            <Popover>
+      <PopoverTrigger render={<Button variant={"outline"} data-empty={!date} className="w-[212px] justify-between text-left font-normal data-[empty=true]:text-muted-foreground">{date ? format(date, "PPP") : <span>Pick a date</span>}<ChevronDownIcon data-icon="inline-end" /></Button>} />
+      <PopoverContent className="w-auto p-0" align="start">
+        <Calendar
+          mode="single"
+          selected={date}
+          onSelect={setDate}
+          defaultMonth={date}
+        />
+      </PopoverContent>
+    </Popover>
                         </div>
 
                     </CardContent>
