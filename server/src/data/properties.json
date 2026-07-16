@@ -1,0 +1,379 @@
+[
+  {
+    "title": "Luxury Boys PG near Hitech City",
+    "description": "Fully furnished PG with WiFi, AC, food, and housekeeping.",
+    "propertyType": "PG",
+    "gender": "Male",
+    "city": "Hyderabad",
+    "locality": "Madhapur",
+    "address": "Road No. 36, Madhapur, Hyderabad",
+    "price": 8500,
+    "deposit": 5000,
+    "brokerage": 0,
+    "furnishing": "Fully Furnished",
+    "sharing": "2 Sharing",
+    "availableRooms": 8,
+    "amenities": [
+      "WiFi",
+      "AC",
+      "Food",
+      "Laundry",
+      "Parking",
+      "Power Backup"
+    ],
+    "nearbyPlaces": [
+      "Hitech City Metro",
+      "Cyber Towers",
+      "Inorbit Mall"
+    ],
+    "images": [
+      "https://example.com/images/pg1-1.jpg",
+      "https://example.com/images/pg1-2.jpg"
+    ],
+    "latitude": 17.4483,
+    "longitude": 78.3915,
+    "rating": 4.6,
+    "reviews": 125,
+    "ownerName": "Rajesh Kumar",
+    "ownerPhone": "9876543210",
+    "isVerified": true,
+    "status": "Available",
+    "featured": true
+  },
+  {
+    "title": "Girls PG near Gachibowli",
+    "description": "Safe PG with biometric entry and homemade food.",
+    "propertyType": "PG",
+    "gender": "Female",
+    "city": "Hyderabad",
+    "locality": "Gachibowli",
+    "address": "DLF Road, Gachibowli",
+    "price": 9000,
+    "deposit": 6000,
+    "brokerage": 0,
+    "furnishing": "Fully Furnished",
+    "sharing": "3 Sharing",
+    "availableRooms": 5,
+    "amenities": [
+      "WiFi",
+      "Food",
+      "CCTV",
+      "Laundry",
+      "Housekeeping"
+    ],
+    "nearbyPlaces": [
+      "DLF",
+      "Wipro Circle",
+      "IIIT Hyderabad"
+    ],
+    "images": [
+      "https://example.com/images/pg2-1.jpg"
+    ],
+    "latitude": 17.4435,
+    "longitude": 78.3488,
+    "rating": 4.5,
+    "reviews": 89,
+    "ownerName": "Anita Sharma",
+    "ownerPhone": "9876543211",
+    "isVerified": true,
+    "status": "Available",
+    "featured": true
+  },
+  {
+    "title": "1BHK Apartment in Kondapur",
+    "description": "Modern apartment suitable for professionals.",
+    "propertyType": "Apartment",
+    "gender": "Any",
+    "city": "Hyderabad",
+    "locality": "Kondapur",
+    "address": "Botanical Garden Road",
+    "price": 18000,
+    "deposit": 36000,
+    "brokerage": 9000,
+    "furnishing": "Semi Furnished",
+    "sharing": "Private",
+    "availableRooms": 2,
+    "amenities": [
+      "Lift",
+      "Parking",
+      "Security",
+      "Power Backup"
+    ],
+    "nearbyPlaces": [
+      "Botanical Garden",
+      "Sarath City Mall"
+    ],
+    "images": [
+      "https://example.com/images/apartment1.jpg"
+    ],
+    "latitude": 17.4698,
+    "longitude": 78.3621,
+    "rating": 4.4,
+    "reviews": 52,
+    "ownerName": "Suresh Reddy",
+    "ownerPhone": "9876543212",
+    "isVerified": true,
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "title": "Co-Living PG in Kukatpally",
+    "description": "Affordable co-living space with modern amenities.",
+    "propertyType": "PG",
+    "gender": "Any",
+    "city": "Hyderabad",
+    "locality": "Kukatpally",
+    "address": "KPHB Phase 5",
+    "price": 7000,
+    "deposit": 3000,
+    "brokerage": 0,
+    "furnishing": "Fully Furnished",
+    "sharing": "4 Sharing",
+    "availableRooms": 10,
+    "amenities": [
+      "WiFi",
+      "Gym",
+      "Food",
+      "Laundry"
+    ],
+    "nearbyPlaces": [
+      "Metro Station",
+      "Forum Mall"
+    ],
+    "images": [
+      "https://example.com/images/pg3.jpg"
+    ],
+    "latitude": 17.4933,
+    "longitude": 78.3997,
+    "rating": 4.2,
+    "reviews": 140,
+    "ownerName": "Vikram Singh",
+    "ownerPhone": "9876543213",
+    "isVerified": false,
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "title": "2BHK Family Apartment",
+    "description": "Spacious apartment in a gated community.",
+    "propertyType": "Apartment",
+    "gender": "Family",
+    "city": "Hyderabad",
+    "locality": "Manikonda",
+    "address": "Puppalaguda Main Road",
+    "price": 25000,
+    "deposit": 50000,
+    "brokerage": 12500,
+    "furnishing": "Fully Furnished",
+    "sharing": "Private",
+    "availableRooms": 1,
+    "amenities": [
+      "Swimming Pool",
+      "Gym",
+      "Security",
+      "Lift"
+    ],
+    "nearbyPlaces": [
+      "ORR",
+      "Schools",
+      "Hospital"
+    ],
+    "images": [
+      "https://example.com/images/apartment2.jpg"
+    ],
+    "latitude": 17.4062,
+    "longitude": 78.3826,
+    "rating": 4.8,
+    "reviews": 64,
+    "ownerName": "Priya Rao",
+    "ownerPhone": "9876543214",
+    "isVerified": true,
+    "status": "Available",
+    "featured": true
+  },
+  {
+    "title": "Budget Boys PG",
+    "description": "Affordable accommodation for students.",
+    "propertyType": "PG",
+    "gender": "Male",
+    "city": "Hyderabad",
+    "locality": "Ameerpet",
+    "address": "Near Ameerpet Metro",
+    "price": 6000,
+    "deposit": 2000,
+    "brokerage": 0,
+    "furnishing": "Semi Furnished",
+    "sharing": "3 Sharing",
+    "availableRooms": 12,
+    "amenities": [
+      "WiFi",
+      "Food",
+      "Power Backup"
+    ],
+    "nearbyPlaces": [
+      "Metro Station",
+      "Coaching Institutes"
+    ],
+    "images": [
+      "https://example.com/images/pg4.jpg"
+    ],
+    "latitude": 17.4375,
+    "longitude": 78.4482,
+    "rating": 4.1,
+    "reviews": 110,
+    "ownerName": "Ramesh Patel",
+    "ownerPhone": "9876543215",
+    "isVerified": false,
+    "status": "Available",
+    "featured": false
+  },
+  {
+    "title": "Premium Studio Apartment",
+    "description": "Luxury studio with modern interiors.",
+    "propertyType": "Apartment",
+    "gender": "Any",
+    "city": "Hyderabad",
+    "locality": "Financial District",
+    "address": "Nanakramguda",
+    "price": 30000,
+    "deposit": 60000,
+    "brokerage": 15000,
+    "furnishing": "Fully Furnished",
+    "sharing": "Private",
+    "availableRooms": 3,
+    "amenities": [
+      "Gym",
+      "Pool",
+      "Security",
+      "Parking"
+    ],
+    "nearbyPlaces": [
+      "Amazon Office",
+      "Microsoft Campus"
+    ],
+    "images": [
+      "https://example.com/images/apartment3.jpg"
+    ],
+    "latitude": 17.4182,
+    "longitude": 78.341,
+    "rating": 4.9,
+    "reviews": 98,
+    "ownerName": "Mohit Verma",
+    "ownerPhone": "9876543216",
+    "isVerified": true,
+    "status": "Available",
+    "featured": true
+  },
+  {
+    "title": "Working Women's PG",
+    "description": "Secure accommodation for working women.",
+    "propertyType": "PG",
+    "gender": "Female",
+    "city": "Hyderabad",
+    "locality": "Begumpet",
+    "address": "Greenlands Road",
+    "price": 9500,
+    "deposit": 5000,
+    "brokerage": 0,
+    "furnishing": "Fully Furnished",
+    "sharing": "2 Sharing",
+    "availableRooms": 6,
+    "amenities": [
+      "WiFi",
+      "AC",
+      "Food",
+      "Laundry",
+      "CCTV"
+    ],
+    "nearbyPlaces": [
+      "Begumpet Metro",
+      "Paradise"
+    ],
+    "images": [
+      "https://example.com/images/pg5.jpg"
+    ],
+    "latitude": 17.4445,
+    "longitude": 78.4624,
+    "rating": 4.7,
+    "reviews": 150,
+    "ownerName": "Neha Agarwal",
+    "ownerPhone": "9876543217",
+    "isVerified": true,
+    "status": "Occupied",
+    "featured": false
+  },
+  {
+    "title": "3BHK Apartment near Jubilee Hills",
+    "description": "Luxury apartment with premium amenities.",
+    "propertyType": "Apartment",
+    "gender": "Family",
+    "city": "Hyderabad",
+    "locality": "Jubilee Hills",
+    "address": "Road No. 45",
+    "price": 45000,
+    "deposit": 90000,
+    "brokerage": 22500,
+    "furnishing": "Fully Furnished",
+    "sharing": "Private",
+    "availableRooms": 1,
+    "amenities": [
+      "Gym",
+      "Pool",
+      "Lift",
+      "Security",
+      "Club House"
+    ],
+    "nearbyPlaces": [
+      "Apollo Hospital",
+      "PVR Mall"
+    ],
+    "images": [
+      "https://example.com/images/apartment4.jpg"
+    ],
+    "latitude": 17.4326,
+    "longitude": 78.4071,
+    "rating": 4.9,
+    "reviews": 72,
+    "ownerName": "Harish Gupta",
+    "ownerPhone": "9876543218",
+    "isVerified": true,
+    "status": "Available",
+    "featured": true
+  },
+  {
+    "title": "Affordable PG for Students",
+    "description": "Student-friendly PG close to colleges.",
+    "propertyType": "PG",
+    "gender": "Any",
+    "city": "Hyderabad",
+    "locality": "Dilsukhnagar",
+    "address": "Near Chaitanyapuri Metro",
+    "price": 5500,
+    "deposit": 2000,
+    "brokerage": 0,
+    "furnishing": "Semi Furnished",
+    "sharing": "4 Sharing",
+    "availableRooms": 15,
+    "amenities": [
+      "WiFi",
+      "Food",
+      "Water Purifier"
+    ],
+    "nearbyPlaces": [
+      "Metro Station",
+      "Engineering Colleges"
+    ],
+    "images": [
+      "https://example.com/images/pg6.jpg"
+    ],
+    "latitude": 17.3688,
+    "longitude": 78.5247,
+    "rating": 4,
+    "reviews": 200,
+    "ownerName": "Kiran Rao",
+    "ownerPhone": "9876543219",
+    "isVerified": false,
+    "status": "Available",
+    "featured": false
+  }
+]
