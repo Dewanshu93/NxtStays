@@ -13,8 +13,10 @@ import { ShimmerButton } from "@/components/ui/shimmer-button";
 import { ChevronDownIcon, LocateIcon, Map } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { format } from "date-fns";
+import { getProperties } from "@/services/property.service";
+import { Spinner } from "@/components/ui/spinner";
 
 
 
@@ -46,7 +48,30 @@ const type = [
 
  
 export default function ExploreStaysPage(){
+  const [properties, setProperties] = useState<Property[]>([]);
+const [loading, setLoading] = useState(true);
   const [date, setDate] = React.useState<Date | undefined>(new Date())
+
+  useEffect(() => {
+  fetchProperties();
+}, []);
+
+const fetchProperties = async () => {
+  try {
+    const res = await getProperties();
+    setProperties(res.data);
+  } catch (error) {
+    console.error("Failed to fetch properties", error);
+  } finally {
+    setLoading(false);
+  }
+};
+
+if (loading) {
+  return (
+    <Spinner className="size-8 animate-spin" />
+  );
+}
     return (
         <ScrollArea className="h-screen w-full">
           <div>
