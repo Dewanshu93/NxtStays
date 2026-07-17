@@ -10,13 +10,15 @@ import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
-import { ChevronDownIcon, LocateIcon, Map } from "lucide-react";
+import { ChevronDownIcon, Heart, LocateIcon, Map } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import React, { useEffect, useState } from "react";
 import { format } from "date-fns";
 import { getProperties } from "@/services/property.service";
 import { Spinner } from "@/components/ui/spinner";
+import { removeSavedProperty, saveProperty, toggleSavedProperty } from "@/services/savedProperties.service";
+import { toast } from "sonner";
 
 
 
@@ -49,6 +51,9 @@ const type = [
  
 export default function ExploreStaysPage(){
   const [properties, setProperties] = useState<Property[]>([]);
+    const [savedProperties, setSavedProperties] = useState<Set<string>>(
+    new Set()
+  );
 const [loading, setLoading] = useState(true);
   const [date, setDate] = React.useState<Date | undefined>(new Date())
 
@@ -66,6 +71,29 @@ const fetchProperties = async () => {
     setLoading(false);
   }
 };
+
+const handleSave = async (propertyId: string) => {
+  try {
+    const res = await toggleSavedProperty(propertyId);
+
+    setSavedProperties((prev) => {
+      const updated = new Set(prev);
+
+      if (res.saved) {
+        updated.add(propertyId);
+        toast.success("Property saved successfully!");
+      } else {
+        updated.delete(propertyId);
+        toast.info("Property removed from saved list.");
+      }
+
+      return updated;
+    });
+  } catch (error) {
+    console.error(error);
+  }
+};
+
 
 if (loading) {
   return (
@@ -205,44 +233,70 @@ if (loading) {
         </div>
 
 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full p-6">
-  {properties.map((property) => (
-    <MagicCard
-      key={property.id}
-      className="rounded-2xl"
-      gradientColor="#D9D9D955"
-    >
-      <img
-        src={property.image}
-        alt={property.title}
-        className="w-full h-48 object-cover rounded-t-2xl"
-      />
+      {properties.map((property) => {
+        const isSaved = savedProperties.has(property._id);
 
-      <CardContent className="p-4">
-        <div className="flex items-center justify-between">
-          <h3 className="text-lg font-semibold">{property.title}</h3>
+        return (
+          <MagicCard
+            key={property._id}
+            className="rounded-2xl relative"
+            gradientColor="#D9D9D955"
+          >
+            {/* Heart Button */}
+            <button
+              onClick={() => handleSave(property._id)}
+              className="absolute top-3 right-3 z-10 bg-white rounded-full p-2 shadow hover:scale-110 transition"
+            >
+              <Heart
+                size={22}
+                className={`transition ${
+                  isSaved
+                    ? "fill-red-500 text-red-500"
+                    : "text-gray-500"
+                }`}
+              />
+            </button>
 
-          <Badge className="bg-indigo-100 text-indigo-800">
-            ⭐ {property.rating}
-          </Badge>
-        </div>
+            <img
+              src={property.image}
+              alt={property.title}
+              className="w-full h-48 object-cover rounded-t-2xl"
+            />
 
-        <p className="text-gray-600 text-xs">{property.location}</p>
+            <CardContent className="p-4">
+              <div className="flex items-center justify-between">
+                <h3 className="text-lg font-semibold">
+                  {property.title}
+                </h3>
 
-        <p className="text-gray-600">
-          {property.beds} Beds • {property.baths} Baths • {property.area}
-        </p>
+                <Badge className="bg-indigo-100 text-indigo-800">
+                  ⭐ {property.rating}
+                </Badge>
+              </div>
 
-        <div className="flex items-center justify-between mt-2">
-          <p className="text-gray-800 font-bold">{property.price}</p>
+              <p className="text-gray-600 text-xs">
+                {property.location}
+              </p>
 
-          <Button variant="secondary" size="sm">
-            View Details
-          </Button>
-        </div>
-      </CardContent>
-    </MagicCard>
-  ))}
-</div>
+              <p className="text-gray-600">
+                {property.beds} Beds • {property.baths} Baths •{" "}
+                {property.area}
+              </p>
+
+              <div className="flex items-center justify-between mt-2">
+                <p className="text-gray-800 font-bold">
+                  {property.price}
+                </p>
+
+                <Button variant="secondary" size="sm">
+                  View Details
+                </Button>
+              </div>
+            </CardContent>
+          </MagicCard>
+        );
+      })}
+    </div>
           </div>
         
         </ScrollArea>
