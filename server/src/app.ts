@@ -5,6 +5,7 @@ import authRoutes from "./routes/auth.routes.ts";
 import errorHandler from "./middleware/error-handler.middleware.ts";
 import chatRoutes from "./routes/chat.routes.ts";
 import propertyRoutes from "./routes/property.route.ts"
+import savedPropertyRoutes from "./routes/savedProperties.route.ts";
 
 const app: Application = express();
 
@@ -22,6 +23,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/api/auth", authRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/properties", propertyRoutes);
+app.use("/api/saved-properties", savedPropertyRoutes);
 
 
 app.use((_req: Request, res: Response) => {
