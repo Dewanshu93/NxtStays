@@ -19,6 +19,7 @@ import { getProperties } from "@/services/property.service";
 import { Spinner } from "@/components/ui/spinner";
 import { getSavedProperties, removeSavedProperty, saveProperty, toggleSavedProperty } from "@/services/savedProperties.service";
 import { toast } from "sonner";
+import { useAuth } from "@/context/AuthContext";
 
 
 
@@ -48,6 +49,7 @@ const type = [
   { label: "30k", value: "30k" },
 ]
 
+
  
 export default function ExploreStaysPage(){
   const [properties, setProperties] = useState<Property[]>([]);
@@ -56,8 +58,11 @@ export default function ExploreStaysPage(){
   );
 const [loading, setLoading] = useState(true);
   const [date, setDate] = React.useState<Date | undefined>(new Date())
+  const { user } = useAuth();
 
   useEffect(() => {
+  if (!user?.office) return;
+
   const loadData = async () => {
     await Promise.all([
       fetchProperties(),
@@ -66,7 +71,26 @@ const [loading, setLoading] = useState(true);
   };
 
   loadData();
-}, []);
+}, [user]);
+
+const fetchProperties = async () => {
+  if (!user?.office) return;
+
+  try {
+    setLoading(true);
+
+    const res = await getProperties(
+      user.office.latitude,
+      user.office.longitude
+    );
+
+    setProperties(res.data);
+  } catch (error) {
+    console.error(error);
+  } finally {
+    setLoading(false);
+  }
+};
 
 const fetchSavedProperties = async () => {
   try {
@@ -82,16 +106,7 @@ const fetchSavedProperties = async () => {
   }
 };
 
-const fetchProperties = async () => {
-  try {
-    const res = await getProperties();
-    setProperties(res.data);
-  } catch (error) {
-    console.error("Failed to fetch properties", error);
-  } finally {
-    setLoading(false);
-  }
-};
+
 
 const handleSave = async (propertyId: string) => {
   try {
@@ -314,6 +329,7 @@ if (loading) {
                   View Details
                 </Button>
               </div>
+              <p>{property.distance}</p>
             </CardContent>
           </MagicCard>
         );

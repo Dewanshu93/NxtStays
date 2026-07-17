@@ -16,3 +16,17 @@ export const getMe = async () => {
   const res = await API.get("/auth/me");
   return res.data.data; // { user }
 };
+
+export const updateOffice = async (
+  name: string,
+  latitude: number,
+  longitude: number
+) => {
+  const response = await API.patch("/auth/office", {
+    name,
+    latitude,
+    longitude,
+  });
+
+  return response.data;
+};

@@ -16,6 +16,7 @@ import LoginPage from "./LoginPage"
 import FloatingChatButton from "@/components/FloatingChatButton"
 import SavedPropertiesPage from "./SavedPropertiesPage"
 
+
 export default function MainContent() {
   return (
     <SidebarProvider
