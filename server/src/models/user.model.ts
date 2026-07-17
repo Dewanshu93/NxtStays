@@ -6,6 +6,11 @@ export interface IUser extends Document {
   email: string;
   password: string;
   phone?: string;
+  office?: {
+    name: string;
+    latitude: number;
+    longitude: number;
+  };
   created_at: Date;
 }
 
@@ -35,6 +40,21 @@ const UserSchema: Schema<IUser> = new Schema({
     trim: true,
     default: null,
   },
+  office: {
+  name: {
+    type: String,
+    default: null,
+    trim: true,
+  },
+  latitude: {
+    type: Number,
+    default: null,
+  },
+  longitude: {
+    type: Number,
+    default: null,
+  },
+},
   created_at: {
     type: Date,
     default: Date.now,

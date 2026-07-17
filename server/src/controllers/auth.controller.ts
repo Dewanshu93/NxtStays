@@ -108,11 +108,42 @@ export const getMe = async (req: Request, res: Response, next: NextFunction): Pr
           name: user.name,
           email: user.email,
           phone: user.phone,
+          office: user.office,
           created_at: user.created_at,
         },
       },
     });
   } catch (error) {
     next(error);
+  }
+};
+
+export const updateOffice = async (
+  req: Request,
+  res: Response
+) => {
+  try {
+    const { name, latitude, longitude } = req.body;
+
+    const user = await User.findByIdAndUpdate(
+      req.user?.userId,
+      {
+        office: {
+          name,
+          latitude,
+          longitude,
+        },
+      },
+      { new: true }
+    );
+
+    res.json({
+      success: true,
+      data: user,
+    });
+  } catch (err) {
+    res.status(500).json({
+      success: false,
+    });
   }
 };
