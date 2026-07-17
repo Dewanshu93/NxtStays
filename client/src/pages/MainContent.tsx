@@ -14,6 +14,7 @@ import HomePage from "./HomePage"
 import ExploreStaysPage from "./ExploreStaysPage"
 import LoginPage from "./LoginPage"
 import FloatingChatButton from "@/components/FloatingChatButton"
+import SavedPropertiesPage from "./SavedPropertiesPage"
 
 export default function MainContent() {
   return (
@@ -32,6 +33,7 @@ export default function MainContent() {
           <Route path="/" element={<HomePage />} />
             <Route path="/Home" element={<HomePage />} />
             <Route path="/explore-stays" element={<ExploreStaysPage />} />
+            <Route path="/saved-properties" element={<SavedPropertiesPage />} />
         </Routes>
         
       </SidebarInset>

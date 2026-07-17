@@ -17,7 +17,7 @@ import React, { useEffect, useState } from "react";
 import { format } from "date-fns";
 import { getProperties } from "@/services/property.service";
 import { Spinner } from "@/components/ui/spinner";
-import { removeSavedProperty, saveProperty, toggleSavedProperty } from "@/services/savedProperties.service";
+import { getSavedProperties, removeSavedProperty, saveProperty, toggleSavedProperty } from "@/services/savedProperties.service";
 import { toast } from "sonner";
 
 
@@ -58,8 +58,29 @@ const [loading, setLoading] = useState(true);
   const [date, setDate] = React.useState<Date | undefined>(new Date())
 
   useEffect(() => {
-  fetchProperties();
+  const loadData = async () => {
+    await Promise.all([
+      fetchProperties(),
+      fetchSavedProperties(),
+    ]);
+  };
+
+  loadData();
 }, []);
+
+const fetchSavedProperties = async () => {
+  try {
+    const res = await getSavedProperties();
+
+    const ids = new Set(
+      res.data.map((item: any) => item.property._id)
+    );
+
+    setSavedProperties(ids);
+  } catch (error) {
+    console.error("Failed to fetch saved properties", error);
+  }
+};
 
 const fetchProperties = async () => {
   try {
@@ -235,6 +256,7 @@ if (loading) {
 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full p-6">
       {properties.map((property) => {
         const isSaved = savedProperties.has(property._id);
+        console.log(property);
 
         return (
           <MagicCard
@@ -258,7 +280,7 @@ if (loading) {
             </button>
 
             <img
-              src={property.image}
+              src={property.images?.[0]}
               alt={property.title}
               className="w-full h-48 object-cover rounded-t-2xl"
             />

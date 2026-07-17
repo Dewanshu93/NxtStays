@@ -42,8 +42,8 @@ const data = {
       ),
     },
     {
-      title: "Analytics",
-      url: "#",
+      title: "Saved Properties",
+      url: "/saved-properties",
       icon: (
         <ChartBarIcon
         />
