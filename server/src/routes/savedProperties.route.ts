@@ -4,12 +4,15 @@ import {
   saveProperty,
   getSavedProperties,
   removeSavedProperty,
+  toggleSavedProperty,
 } from "../controllers/savedProperties.controller.ts";
 
 const router = Router();
 
 // Save a property
 router.post("/:propertyId", authMiddleware, saveProperty);
+
+router.post("/toggle/:propertyId", authMiddleware, toggleSavedProperty);
 
 // Get all saved properties
 router.get("/", authMiddleware, getSavedProperties);
