@@ -1,6 +1,7 @@
 import type { Request, Response } from "express";
 import Property from "../models/property.model.ts"
 import { calculateDistance } from "../utils/distance.ts";
+import mongoose from "mongoose";
 
 export const getProperties = async (
   req: Request,
@@ -44,6 +45,46 @@ res.status(200).json({
     res.status(500).json({
       success: false,
       message: "Failed to fetch properties",
+    });
+  }
+};
+
+export const getPropertyById = async (
+  req: Request,
+  res: Response
+): Promise<void> => {
+  try {
+    const { id } = req.params;
+
+    // Check if id is valid Mongo ObjectId
+    if (!mongoose.Types.ObjectId.isValid(id)) {
+      res.status(400).json({
+        success: false,
+        message: "Invalid Property ID",
+      });
+      return;
+    }
+
+    const property = await Property.findById(id);
+
+    if (!property) {
+      res.status(404).json({
+        success: false,
+        message: "Property not found",
+      });
+      return;
+    }
+
+    res.status(200).json({
+      success: true,
+      data: property,
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Internal Server Error",
     });
   }
 };
