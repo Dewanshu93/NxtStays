@@ -20,6 +20,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { getSavedProperties, removeSavedProperty, saveProperty, toggleSavedProperty } from "@/services/savedProperties.service";
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
+import ViewDetailsDialog from "@/components/ViewDetailsDialog";
 
 
 
@@ -52,6 +53,8 @@ const type = [
 
  
 export default function ExploreStaysPage(){
+  const [open,onOpenChange]=useState(false);
+  
   const [properties, setProperties] = useState<Property[]>([]);
     const [savedProperties, setSavedProperties] = useState<Set<string>>(
     new Set()
@@ -177,14 +180,14 @@ if (loading) {
                     <CardContent className="p-4 flex gap-4 ">
                         <Map className="size-5 text-indigo-500 bg-indigo-100 p-3 w-12 h-12 rounded-full" />
                         <div className="flex flex-col items-start justify-between w-full h-full gap-2">
-                            <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">City</CardTitle>
+                            <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">Budget</CardTitle>
                             <Select items={budget}>
       <SelectTrigger className="w-full border-0 bg-transparent">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>Cities</SelectLabel>
+          <SelectLabel>Budget</SelectLabel>
           {budget.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
@@ -201,14 +204,14 @@ if (loading) {
                     <CardContent className="p-4 flex gap-4 ">
                         <Map className="size-5 text-indigo-500 bg-indigo-100 p-3 w-12 h-12 rounded-full" />
                         <div className="flex flex-col items-start justify-between w-full h-full gap-2">
-                            <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">City</CardTitle>
+                            <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">type</CardTitle>
                             <Select items={type}>
       <SelectTrigger className="w-full border-0 bg-transparent">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>
-          <SelectLabel>Cities</SelectLabel>
+          <SelectLabel>Type</SelectLabel>
           {type.map((item) => (
             <SelectItem key={item.value} value={item.value}>
               {item.label}
@@ -225,7 +228,7 @@ if (loading) {
                     <CardContent className="p-4 flex gap-4 ">
                         <Map className="size-5 text-indigo-500 bg-indigo-100 p-3 w-12 h-12 rounded-full" />
                         <div className="flex flex-col items-start justify-between w-full h-full gap-2">
-                            <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">City</CardTitle>
+                            <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">Move in</CardTitle>
                             <Popover>
       <PopoverTrigger render={<Button variant={"outline"} data-empty={!date} className="w-[212px] justify-between text-left font-normal data-[empty=true]:text-muted-foreground">{date ? format(date, "PPP") : <span>Pick a date</span>}<ChevronDownIcon data-icon="inline-end" /></Button>} />
       <PopoverContent className="w-auto p-0" align="start">
@@ -241,12 +244,17 @@ if (loading) {
 
                     </CardContent>
                 </Card>
-                <ShimmerButton background="rgba(0, 0, 0, 1)">Shimmer Button</ShimmerButton>
+                <ShimmerButton background="rgba(0, 0, 0, 1)">Search</ShimmerButton>
             </div>
           </form>
         </CardContent>
         <CardFooter  className="border-border border-t p-4 [.border-t]:pt-4">
-          <Button className="w-full">Sign In</Button>
+          <div className="flex items-center gap-4">
+            <p>Popular:</p>
+            <Badge>
+
+            </Badge>
+          </div>
         </CardFooter>
       </MagicCard>
     </Card>
@@ -280,7 +288,11 @@ if (loading) {
             gradientColor="#D9D9D955"
           >
             {/* Heart Button */}
-            <button
+            <div className="flex items-center justify-between">
+              <Badge className="absolute top-3 left-3 bg-amber-600 p-3">
+                {property.distance} km away
+              </Badge>
+              <button
               onClick={() => handleSave(property._id)}
               className="absolute top-3 right-3 z-10 bg-white rounded-full p-2 shadow hover:scale-110 transition"
             >
@@ -293,6 +305,7 @@ if (loading) {
                 }`}
               />
             </button>
+            </div>
 
             <img
               src={property.images?.[0]}
@@ -325,17 +338,17 @@ if (loading) {
                   {property.price}
                 </p>
 
-                <Button variant="secondary" size="sm">
+                <Button variant="secondary" size="sm" onClick={()=>onOpenChange(true)}>
                   View Details
                 </Button>
               </div>
-              <p>{property.distance}</p>
             </CardContent>
           </MagicCard>
         );
       })}
     </div>
           </div>
+          <ViewDetailsDialog open={open} onOpenChange={onOpenChange} />
         
         </ScrollArea>
     )
