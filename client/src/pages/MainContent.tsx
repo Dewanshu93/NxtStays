@@ -20,6 +20,8 @@ import RoommateFinderPage from "./RoommateFinderPage"
 import LocalAreaGuidesPage from "./LocalAreaGuidesPage"
 import VirtualToursPage from "./VirtualToursPage"
 import SmartMatchPage from "./SmartMatchPage"
+import SettingsPage from "./SettingsPage"
+import HelpPage from "./HelpPage"
 
 
 export default function MainContent() {
@@ -45,6 +47,8 @@ export default function MainContent() {
             <Route path="/guides" element={<LocalAreaGuidesPage />} />
             <Route path="/tours" element={<VirtualToursPage />} />
             <Route path="/smart-match" element={<SmartMatchPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/help" element={<HelpPage />} />
         </Routes>
         
       </SidebarInset>
