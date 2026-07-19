@@ -10,7 +10,7 @@ import { ProgressiveBlur } from "@/components/ui/progressive-blur";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ShimmerButton } from "@/components/ui/shimmer-button";
-import { ChevronDownIcon, Heart, LocateIcon, Map } from "lucide-react";
+import { ChevronDownIcon, Heart, MapPin, Wallet, Building2, Calendar as CalendarIcon, Search } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Calendar } from "@/components/ui/calendar";
 import React, { useEffect, useState } from "react";
@@ -45,16 +45,19 @@ const budget = [
 
 const type = [
   { label: "PG/Apartment", value: null },
-  { label: "Under 10k", value: "Under 10k" },
-  { label: "10k - 20k", value: "10k - 20k" },
-  { label: "20k - 30k", value: "20k - 30k" },
-  { label: "30k", value: "30k" },
+  { label: "PG", value: "PG" },
+  { label: "Apartment", value: "Apartment" },
+  { label: "Student Housing", value: "Student Housing" },
 ]
 
 
 
 export default function ExploreStaysPage() {
   const [open, onOpenChange] = useState(false);
+
+  const [selectedCity, setSelectedCity] = useState<string>("");
+  const [selectedBudget, setSelectedBudget] = useState<string>("");
+  const [selectedType, setSelectedType] = useState<string>("");
 
   const [properties, setProperties] = useState<Property[]>([]);
   const [savedProperties, setSavedProperties] = useState<Set<string>>(
@@ -84,8 +87,11 @@ export default function ExploreStaysPage() {
       setLoading(true);
 
       const res = await getProperties(
-        user?.office?.latitude,
-        user?.office?.longitude
+        user?.office?.latitude || null,
+        user?.office?.longitude || null,
+        selectedCity || null,
+        selectedBudget || null,
+        selectedType || null
       );
 
       setProperties(res.data);
@@ -151,120 +157,123 @@ export default function ExploreStaysPage() {
       <div>
         <div className="flex flex-col items-center justify-start h-full w-full p-6">
 
-          <Card className="w-full border-none p-0 shadow-none">
-            <MagicCard
-              gradientColor={"#D9D9D955"}
-              className="p-0"
-            >
-              <CardContent className="p-4">
-                <form>
-                  <div className="grid grid-cols-5 gap-4">
-                    <Card className="rounded-4xl">
-                      <CardContent className="p-4 flex gap-4 ">
-                        <Map className="size-5 text-indigo-500 bg-indigo-100 p-3 w-12 h-12 rounded-full" />
-                        <div className="flex flex-col items-start justify-between w-full h-full gap-2">
-                          <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">City</CardTitle>
-                          <Select items={cities}>
-                            <SelectTrigger className="w-full border-0 bg-transparent">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectGroup>
-                                <SelectLabel>Cities</SelectLabel>
-                                {cities.map((item) => (
-                                  <SelectItem key={item.value} value={item.value}>
-                                    {item.label}
-                                  </SelectItem>
-                                ))}
-                              </SelectGroup>
-                            </SelectContent>
-                          </Select>
-                        </div>
-
-                      </CardContent>
-                    </Card>
-                    <Card className="rounded-4xl">
-                      <CardContent className="p-4 flex gap-4 ">
-                        <Map className="size-5 text-indigo-500 bg-indigo-100 p-3 w-12 h-12 rounded-full" />
-                        <div className="flex flex-col items-start justify-between w-full h-full gap-2">
-                          <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">Budget</CardTitle>
-                          <Select items={budget}>
-                            <SelectTrigger className="w-full border-0 bg-transparent">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectGroup>
-                                <SelectLabel>Budget</SelectLabel>
-                                {budget.map((item) => (
-                                  <SelectItem key={item.value} value={item.value}>
-                                    {item.label}
-                                  </SelectItem>
-                                ))}
-                              </SelectGroup>
-                            </SelectContent>
-                          </Select>
-                        </div>
-
-                      </CardContent>
-                    </Card>
-                    <Card className="rounded-4xl">
-                      <CardContent className="p-4 flex gap-4 ">
-                        <Map className="size-5 text-indigo-500 bg-indigo-100 p-3 w-12 h-12 rounded-full" />
-                        <div className="flex flex-col items-start justify-between w-full h-full gap-2">
-                          <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">type</CardTitle>
-                          <Select items={type}>
-                            <SelectTrigger className="w-full border-0 bg-transparent">
-                              <SelectValue />
-                            </SelectTrigger>
-                            <SelectContent>
-                              <SelectGroup>
-                                <SelectLabel>Type</SelectLabel>
-                                {type.map((item) => (
-                                  <SelectItem key={item.value} value={item.value}>
-                                    {item.label}
-                                  </SelectItem>
-                                ))}
-                              </SelectGroup>
-                            </SelectContent>
-                          </Select>
-                        </div>
-
-                      </CardContent>
-                    </Card>
-                    <Card className="rounded-4xl">
-                      <CardContent className="p-4 flex gap-4 ">
-                        <Map className="size-5 text-indigo-500 bg-indigo-100 p-3 w-12 h-12 rounded-full" />
-                        <div className="flex flex-col items-start justify-between w-full h-full gap-2">
-                          <CardTitle className="text-xs tracking-[0.08em] font-semibold text-gray-500 uppercase">Move in</CardTitle>
-                          <Popover>
-                            <PopoverTrigger render={<Button variant={"outline"} data-empty={!date} className="w-[212px] justify-between text-left font-normal data-[empty=true]:text-muted-foreground">{date ? format(date, "PPP") : <span>Pick a date</span>}<ChevronDownIcon data-icon="inline-end" /></Button>} />
-                            <PopoverContent className="w-auto p-0" align="start">
-                              <Calendar
-                                mode="single"
-                                selected={date}
-                                onSelect={setDate}
-                                defaultMonth={date}
-                              />
-                            </PopoverContent>
-                          </Popover>
-                        </div>
-
-                      </CardContent>
-                    </Card>
-                    <ShimmerButton background="rgba(0, 0, 0, 1)">Search</ShimmerButton>
-                  </div>
-                </form>
-              </CardContent>
-              <CardFooter className="border-border border-t p-4 [.border-t]:pt-4">
-                <div className="flex items-center gap-4">
-                  <p>Popular:</p>
-                  <Badge>
-
-                  </Badge>
+          <div className="w-full max-w-6xl mx-auto bg-white rounded-[2rem] shadow-[0_8px_30px_rgb(0,0,0,0.04)] border border-slate-100 p-3 mb-6">
+            <div className="flex flex-col lg:flex-row items-center gap-3">
+              {/* City */}
+              <div className="flex-1 w-full border border-slate-100 rounded-2xl p-3 flex items-center gap-4 hover:border-slate-200 transition-colors">
+                <div className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center shrink-0">
+                   <MapPin className="w-5 h-5 text-indigo-500" />
                 </div>
-              </CardFooter>
-            </MagicCard>
-          </Card>
+                <div className="flex flex-col flex-1">
+                   <span className="text-[10px] font-bold text-slate-500 tracking-wider uppercase mb-1">City</span>
+                   <Select value={selectedCity} onValueChange={setSelectedCity}>
+                     <SelectTrigger className="border-0 bg-transparent p-0 h-auto font-semibold text-slate-700 shadow-none focus:ring-0 [&>svg]:text-slate-400">
+                       <SelectValue placeholder="Any city" />
+                     </SelectTrigger>
+                     <SelectContent>
+                       <SelectGroup>
+                         {cities.map((item) => (
+                           <SelectItem key={item.value || "any"} value={item.value || "any"}>
+                             {item.label}
+                           </SelectItem>
+                         ))}
+                       </SelectGroup>
+                     </SelectContent>
+                   </Select>
+                </div>
+              </div>
+
+              {/* Budget */}
+              <div className="flex-1 w-full border border-slate-100 rounded-2xl p-3 flex items-center gap-4 hover:border-slate-200 transition-colors">
+                <div className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center shrink-0">
+                   <Wallet className="w-5 h-5 text-indigo-500" />
+                </div>
+                <div className="flex flex-col flex-1">
+                   <span className="text-[10px] font-bold text-slate-500 tracking-wider uppercase mb-1">Budget</span>
+                   <Select value={selectedBudget} onValueChange={setSelectedBudget}>
+                     <SelectTrigger className="border-0 bg-transparent p-0 h-auto font-semibold text-slate-700 shadow-none focus:ring-0 [&>svg]:text-slate-400">
+                       <SelectValue placeholder="Any budget" />
+                     </SelectTrigger>
+                     <SelectContent>
+                       <SelectGroup>
+                         {budget.map((item) => (
+                           <SelectItem key={item.value || "any"} value={item.value || "any"}>
+                             {item.label}
+                           </SelectItem>
+                         ))}
+                       </SelectGroup>
+                     </SelectContent>
+                   </Select>
+                </div>
+              </div>
+
+              {/* Type */}
+              <div className="flex-1 w-full border border-slate-100 rounded-2xl p-3 flex items-center gap-4 hover:border-slate-200 transition-colors">
+                <div className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center shrink-0">
+                   <Building2 className="w-5 h-5 text-indigo-500" />
+                </div>
+                <div className="flex flex-col flex-1">
+                   <span className="text-[10px] font-bold text-slate-500 tracking-wider uppercase mb-1">Type</span>
+                   <Select value={selectedType} onValueChange={setSelectedType}>
+                     <SelectTrigger className="border-0 bg-transparent p-0 h-auto font-semibold text-slate-700 shadow-none focus:ring-0 [&>svg]:text-slate-400">
+                       <SelectValue placeholder="Any type" />
+                     </SelectTrigger>
+                     <SelectContent>
+                       <SelectGroup>
+                         {type.map((item) => (
+                           <SelectItem key={item.value || "any"} value={item.value || "any"}>
+                             {item.label}
+                           </SelectItem>
+                         ))}
+                       </SelectGroup>
+                     </SelectContent>
+                   </Select>
+                </div>
+              </div>
+
+              {/* Move In */}
+              <div className="flex-1 w-full border border-slate-100 rounded-2xl p-3 flex items-center gap-4 hover:border-slate-200 transition-colors">
+                <div className="w-10 h-10 rounded-full bg-indigo-50 flex items-center justify-center shrink-0">
+                   <CalendarIcon className="w-5 h-5 text-indigo-500" />
+                </div>
+                <div className="flex flex-col flex-1">
+                   <span className="text-[10px] font-bold text-slate-500 tracking-wider uppercase mb-1">Move-in</span>
+                   <Popover>
+                     <PopoverTrigger className="border-0 bg-transparent p-0 h-auto font-semibold text-slate-700 shadow-none text-left flex justify-between items-center w-full">
+                       {date ? format(date, "dd-MM-yyyy") : "dd-mm-yyyy"}
+                       <CalendarIcon className="w-4 h-4 text-slate-400" />
+                     </PopoverTrigger>
+                     <PopoverContent className="w-auto p-0" align="start">
+                       <Calendar
+                         mode="single"
+                         selected={date}
+                         onSelect={setDate}
+                         defaultMonth={date}
+                       />
+                     </PopoverContent>
+                   </Popover>
+                </div>
+              </div>
+
+              {/* Search Button */}
+              <button 
+                onClick={fetchProperties}
+                className="w-full lg:w-[160px] h-[76px] bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center gap-2 text-white font-semibold hover:opacity-90 transition-opacity shrink-0"
+              >
+                <Search className="w-5 h-5" />
+                Search
+              </button>
+            </div>
+            
+            <div className="flex flex-wrap items-center gap-3 mt-4 ml-4 pb-2">
+              <span className="text-sm font-semibold text-slate-500">Popular:</span>
+              {["Hyderabad", "Bangalore", "Pune", "Mumbai", "Chennai"].map((city) => (
+                <Badge key={city} variant="outline" className="rounded-full px-4 py-1 text-slate-600 font-medium border-slate-200 hover:bg-slate-50 cursor-pointer" onClick={() => setSelectedCity(city)}>
+                  {city}
+                </Badge>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="flex flex-col items-center justify-start gap-4 w-full">

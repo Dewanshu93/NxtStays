@@ -9,10 +9,37 @@ export const getProperties = async (
 ): Promise<void> => {
   try {
     const officeLat = Number(req.query.officeLat);
-const officeLng = Number(req.query.officeLng);
-    const properties = await Property.find().select(
+    const officeLng = Number(req.query.officeLng);
+    const city = req.query.city as string;
+    const budget = req.query.budget as string;
+    const type = req.query.type as string;
+
+    const filter: any = {};
+    if (city) filter.city = new RegExp(`^${city}$`, 'i');
+    if (type) {
+      if (type.toLowerCase() === 'pg/apartment' || type.toLowerCase() === 'any type') {
+        // do nothing or match both
+      } else {
+        filter.propertyType = new RegExp(`^${type}$`, 'i');
+      }
+    }
+    
+    if (budget) {
+      if (budget === 'Under 10k') {
+        filter.price = { $lt: 10000 };
+      } else if (budget === '10k - 20k') {
+        filter.price = { $gte: 10000, $lte: 20000 };
+      } else if (budget === '20k - 30k') {
+        filter.price = { $gte: 20000, $lte: 30000 };
+      } else if (budget === '30k+') {
+        filter.price = { $gte: 30000 };
+      }
+    }
+
+    const properties = await Property.find(filter).select(
       "title propertyType city locality price images rating status featured latitude longitude"
     );
+
 
     const propertiesWithDistance = properties.map((property) => {
   const propertyObj = property.toObject();
