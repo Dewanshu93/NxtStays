@@ -8,7 +8,7 @@ export const saveProperty = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { propertyId } = req.params;
+    const propertyId = req.params.propertyId as string;
 
     // Check authentication
     if (!req.user) {
@@ -125,7 +125,7 @@ export const removeSavedProperty = async (
       return;
     }
 
-    const { propertyId } = req.params;
+    const propertyId = req.params.propertyId as string;
     const userId = req.user.userId;
 
     // Validate property ID
@@ -178,7 +178,7 @@ export const toggleSavedProperty = async (
       return;
     }
 
-    const { propertyId } = req.params;
+    const propertyId = req.params.propertyId as string;
     const userId = req.user.userId;
 
     const existing = await SavedProperty.findOne({

@@ -28,8 +28,8 @@ const officeLng = Number(req.query.officeLng);
     distance: calculateDistance(
       officeLat,
       officeLng,
-      propertyObj.latitude,
-      propertyObj.longitude
+      propertyObj.latitude as number,
+      propertyObj.longitude as number
     ),
   };
 });
@@ -54,7 +54,7 @@ export const getPropertyById = async (
   res: Response
 ): Promise<void> => {
   try {
-    const { id } = req.params;
+    const id = req.params.id as string;
 
     // Check if id is valid Mongo ObjectId
     if (!mongoose.Types.ObjectId.isValid(id)) {
