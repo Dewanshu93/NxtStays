@@ -9,6 +9,7 @@ import { useAuth } from "@/context/AuthContext";
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { CreditCard, Bell, User, CheckCircle2 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
 
 export default function SettingsPage() {
   const { user } = useAuth();

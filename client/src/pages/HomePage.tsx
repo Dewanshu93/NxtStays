@@ -24,7 +24,7 @@ export default function HomePage(){
   const navigate=useNavigate()
     return (
         <ScrollArea className="relative h-[90vh] overflow-hidden" >
-            <div className="flex  w-full items-center justify-between gap-6 p-6 rounded-2xl">
+            <div className="flex flex-col md:flex-row w-full items-center justify-between gap-6 p-6 rounded-2xl">
             <div className="flex flex-col items-start justify-start mt-6 gap-4 ">
             <div className="z-10 flex items-center justify-center">
       <div
@@ -54,11 +54,11 @@ export default function HomePage(){
   </span>
     </Text3DFlip>
         <KineticText className="text-start text-lg font-medium md:text-xl text-gray-600" text="Skip brokers, avoid scams, and discover verified PGs and apartments through intelligent AI recommendations tailored to your needs." />
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
             <InteractiveHoverButton onClick={() => document.getElementById('ai-chat-btn')?.click()}>Try AI Assistant</InteractiveHoverButton>
             <PulsatingButton variant="ripple" duration="1.5s" distance="8px" onClick={()=>navigate("/explore-stays")}>Explore Stays</PulsatingButton>
         </div>
-        <div className="flex items-center gap-8 justify-between">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 sm:gap-8 justify-between w-full">
             <div className="flex items-center gap-2">
                 <CheckCircle2 className="size-5 text-indigo-500" />
                 <Brain className="size-4 text-indigo-500" />

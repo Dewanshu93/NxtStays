@@ -6,7 +6,7 @@ import { ScrollArea } from "./ui/scroll-area"
 import { useEffect, useState } from "react"
 import OfficeLocationPicker from "./OfficeLocationPicker"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "./ui/input-group"
-import { ChevronLeftIcon, LoaderCircleIcon, SearchIcon } from "lucide-react"
+import { ChevronLeftIcon, House, LoaderCircleIcon, SearchIcon } from "lucide-react"
 import { Select, SelectContent, SelectGroup, SelectItem } from "./ui/select"
 import { Combobox, ComboboxContent, ComboboxEmpty, ComboboxInput, ComboboxItem, ComboboxList } from "./ui/combobox"
 import { updateOffice } from "@/services/auth.service"
@@ -109,11 +109,15 @@ export function SiteHeader() {
           className="mx-2 h-4 data-vertical:self-auto"
         />
         <div className="flex items-center gap-2 justify-between w-full">
-          <h1 className="text-base font-medium">Documents</h1>
+          <div className="flex items-center gap-2">
+            <House className="size-5!" />
+              <span className="text-base font-semibold">NXT<span className="text-indigo-500 text-2xl">Stays</span></span>
+          </div>
           <Dialog>
              <DialogTrigger asChild>
     <Button
         variant="outline"
+        className="truncate max-w-[150px] sm:max-w-[250px] md:max-w-xs"
         onClick={(e) => {
           if (!user) {
             e.preventDefault(); // Don't open the dialog

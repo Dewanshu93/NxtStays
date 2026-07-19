@@ -259,7 +259,7 @@ export default function ExploreStaysPage() {
               {/* Search Button */}
               <button 
                 onClick={fetchProperties}
-                className="w-full lg:w-[160px] h-[76px] bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center gap-2 text-white font-semibold hover:opacity-90 transition-opacity shrink-0"
+                className="w-full lg:w-[160px] h-14 lg:h-[76px] bg-gradient-to-r from-blue-500 to-indigo-600 rounded-2xl flex items-center justify-center gap-2 text-white font-semibold hover:opacity-90 transition-opacity shrink-0"
               >
                 <Search className="w-5 h-5" />
                 Search
