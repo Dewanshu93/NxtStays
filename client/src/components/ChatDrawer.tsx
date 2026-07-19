@@ -168,7 +168,7 @@ How can I help you today?`,
             <div
               className={`max-w-[80%] px-3 py-2 rounded-2xl text-sm whitespace-pre-line ${
                 msg.sender === "user"
-                  ? "bg-maroon text-white rounded-br-sm"
+                  ? "bg-amber-200 text-black rounded-br-sm"
                   : "bg-white border border-gray-200 rounded-bl-sm shadow-sm text-gray-800"
               }`}
             >

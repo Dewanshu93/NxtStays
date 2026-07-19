@@ -24,6 +24,7 @@ export default function FloatingChatButton() {
 
       {/* Floating button */}
       <button
+        id="ai-chat-btn"
         onClick={handleClick}
         className={`fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-all duration-300 ${
           chatOpen ? "bg-gray-600 hover:bg-gray-700" : "bg-amber-700 hover:bg-amber-800"

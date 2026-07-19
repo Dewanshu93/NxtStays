@@ -51,7 +51,7 @@ export default function HomePage(){
     </Text3DFlip>
         <KineticText className="text-start text-lg font-medium md:text-xl text-gray-600" text="Skip brokers, avoid scams, and discover verified PGs and apartments through intelligent AI recommendations tailored to your needs." />
         <div className="flex items-center gap-4">
-            <InteractiveHoverButton>Try AI Assistant</InteractiveHoverButton>
+            <InteractiveHoverButton onClick={() => document.getElementById('ai-chat-btn')?.click()}>Try AI Assistant</InteractiveHoverButton>
             <PulsatingButton variant="ripple" duration="1.5s" distance="8px" onClick={()=>navigate("/explore-stays")}>Explore Stays</PulsatingButton>
         </div>
         <div className="flex items-center gap-8 justify-between">
