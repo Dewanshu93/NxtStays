@@ -13,7 +13,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
-import { LayoutDashboardIcon, ListIcon, ChartBarIcon, FolderIcon, UsersIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, DatabaseIcon, FileChartColumnIcon, FileIcon, CommandIcon, House } from "lucide-react"
+import { LayoutDashboardIcon, ListIcon, ChartBarIcon, FolderIcon, UsersIcon, CameraIcon, FileTextIcon, Settings2Icon, CircleHelpIcon, SearchIcon, DatabaseIcon, FileChartColumnIcon, FileIcon, CommandIcon, House, ClipboardCheckIcon, BotIcon, MapIcon, VideoIcon } from "lucide-react"
 import { useAuth } from "@/context/AuthContext"
 import { Button } from "./ui/button"
 import { Link } from "react-router-dom"
@@ -50,18 +50,18 @@ const data = {
       ),
     },
     {
-      title: "Projects",
-      url: "#",
+      title: "My Applications",
+      url: "/applications",
       icon: (
-        <FolderIcon
+        <ClipboardCheckIcon
         />
       ),
     },
     {
-      title: "Team",
-      url: "#",
+      title: "Smart Match (AI)",
+      url: "/smart-match",
       icon: (
-        <UsersIcon
+        <BotIcon
         />
       ),
     },
@@ -151,26 +151,26 @@ const data = {
   ],
   documents: [
     {
-      name: "Data Library",
-      url: "#",
+      name: "Roommate Finder",
+      url: "/roommates",
       icon: (
-        <DatabaseIcon
+        <UsersIcon
         />
       ),
     },
     {
-      name: "Reports",
-      url: "#",
+      name: "Local Area Guides",
+      url: "/guides",
       icon: (
-        <FileChartColumnIcon
+        <MapIcon
         />
       ),
     },
     {
-      name: "Word Assistant",
-      url: "#",
+      name: "Virtual Tours",
+      url: "/tours",
       icon: (
-        <FileIcon
+        <VideoIcon
         />
       ),
     },

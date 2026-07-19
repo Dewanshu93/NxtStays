@@ -15,6 +15,11 @@ import ExploreStaysPage from "./ExploreStaysPage"
 import LoginPage from "./LoginPage"
 import FloatingChatButton from "@/components/FloatingChatButton"
 import SavedPropertiesPage from "./SavedPropertiesPage"
+import ApplicationsPage from "./ApplicationsPage"
+import RoommateFinderPage from "./RoommateFinderPage"
+import LocalAreaGuidesPage from "./LocalAreaGuidesPage"
+import VirtualToursPage from "./VirtualToursPage"
+import SmartMatchPage from "./SmartMatchPage"
 
 
 export default function MainContent() {
@@ -31,10 +36,15 @@ export default function MainContent() {
       <SidebarInset>
         <SiteHeader />
         <Routes>
-          <Route path="/" element={<HomePage />} />
+            <Route path="/" element={<HomePage />} />
             <Route path="/Home" element={<HomePage />} />
             <Route path="/explore-stays" element={<ExploreStaysPage />} />
             <Route path="/saved-properties" element={<SavedPropertiesPage />} />
+            <Route path="/applications" element={<ApplicationsPage />} />
+            <Route path="/roommates" element={<RoommateFinderPage />} />
+            <Route path="/guides" element={<LocalAreaGuidesPage />} />
+            <Route path="/tours" element={<VirtualToursPage />} />
+            <Route path="/smart-match" element={<SmartMatchPage />} />
         </Routes>
         
       </SidebarInset>
