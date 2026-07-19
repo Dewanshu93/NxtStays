@@ -77,9 +77,10 @@ export function SiteHeader() {
       return;
     }
   
+    const apiUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
     const res = await fetch(
-    `http://localhost:5000/api/geocode/search?q=${encodeURIComponent(value)}`
-  );
+      `${apiUrl}/geocode/search?q=${encodeURIComponent(value)}`
+    );
   
     const data = await res.json();
   
