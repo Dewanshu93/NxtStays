@@ -14,8 +14,10 @@ import { ArrowRightIcon, Brain, CheckCircle, CheckCircle2, CloudCheck, ShieldChe
 import { motion } from "framer-motion";
 import { PulsatingButton } from "@/components/ui/pulsating-button";
 import FloatingChatButton from "@/components/FloatingChatButton";
+import { useNavigate } from "react-router-dom";
 
 export default function HomePage(){
+  const navigate=useNavigate()
     return (
         <ScrollArea className="relative h-[90vh] overflow-hidden" >
             <div className="flex  w-full items-center justify-between gap-6 p-6 rounded-2xl">
@@ -50,7 +52,7 @@ export default function HomePage(){
         <KineticText className="text-start text-lg font-medium md:text-xl text-gray-600" text="Skip brokers, avoid scams, and discover verified PGs and apartments through intelligent AI recommendations tailored to your needs." />
         <div className="flex items-center gap-4">
             <InteractiveHoverButton>Try AI Assistant</InteractiveHoverButton>
-            <PulsatingButton variant="ripple" duration="1.5s" distance="8px">Explore Stays</PulsatingButton>
+            <PulsatingButton variant="ripple" duration="1.5s" distance="8px" onClick={()=>navigate("/explore-stays")}>Explore Stays</PulsatingButton>
         </div>
         <div className="flex items-center gap-8 justify-between">
             <div className="flex items-center gap-2">

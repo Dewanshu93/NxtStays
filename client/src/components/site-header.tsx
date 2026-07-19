@@ -111,9 +111,8 @@ export function SiteHeader() {
         <div className="flex items-center gap-2 justify-between w-full">
           <h1 className="text-base font-medium">Documents</h1>
           <Dialog>
-             <DialogTrigger
-    render={
-      <Button
+             <DialogTrigger asChild>
+    <Button
         variant="outline"
         onClick={(e) => {
           if (!user) {
@@ -121,17 +120,18 @@ export function SiteHeader() {
             navigate("/login");
           }
         }}
-      />
-    }
-  >
-    {selectedOffice == null
+      >
+        {!selectedOffice?.display_name
       ? "📍 Locate your Office"
       : selectedOffice.display_name}
+
+      </Button>
+    
   </DialogTrigger>
               <DialogContent className='mb-8 flex h-[calc(100vh-2rem)] min-w-[calc(100vw-2rem)] flex-col justify-between gap-0 p-0'>
                  <ScrollArea className='flex flex-col justify-between overflow-hidden'>
                   <DialogHeader className='contents space-y-0 text-left'>
-                    <DialogTitle className='px-6 pt-6'>Product Information</DialogTitle>
+                    <DialogTitle className='px-6 pt-6'>Locate your Office</DialogTitle>
                       <DialogDescription render={<div className='p-6' />}>
                         <OfficeLocationPicker
                           selectedPosition={selectedPosition}
