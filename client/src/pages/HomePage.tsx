@@ -15,6 +15,10 @@ import { motion } from "framer-motion";
 import { PulsatingButton } from "@/components/ui/pulsating-button";
 import FloatingChatButton from "@/components/FloatingChatButton";
 import { useNavigate } from "react-router-dom";
+import HowItWorks from "@/components/home/HowItWorks";
+import Categories from "@/components/home/Categories";
+import Features from "@/components/home/Features";
+import CTA from "@/components/home/CTA";
 
 export default function HomePage(){
   const navigate=useNavigate()
@@ -96,6 +100,14 @@ export default function HomePage(){
             </div>
             <LightRays color="rgba(160, 210, 255)" blur={10} length="70vh" speed={14} count={7}/>
         </div>
+
+        <div className="flex flex-col gap-10 pb-20 pt-10">
+            <HowItWorks />
+            <Categories />
+            <Features />
+            <CTA />
+        </div>
+
         <FloatingChatButton />
         
         <ProgressiveBlur position="bottom" height="40%" />
