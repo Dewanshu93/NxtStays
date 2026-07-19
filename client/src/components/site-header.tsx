@@ -44,20 +44,20 @@ export function SiteHeader() {
     display_name: user.office.name,
   });
 
+  const lat = user.office.latitude || 17.4474;
+  const lng = user.office.longitude || 78.3762;
+
   setOffice({
-    lat: user.office.latitude,
-    lng: user.office.longitude,
+    lat,
+    lng,
   });
 
-  setSelectedPosition([
-    user.office.latitude,
-    user.office.longitude,
-  ]);
+  setSelectedPosition([lat, lng]);
 }, [user]);
 
     function selectOffice(office: any) {
-  const lat = Number(office.lat);
-  const lng = Number(office.lon);
+  const lat = Number(office.lat) || 17.4474;
+  const lng = Number(office.lon) || 78.3762;
 
   setSelectedOffice(office);
 
