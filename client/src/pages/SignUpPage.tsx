@@ -43,7 +43,7 @@ export default function SignupPage() {
         phone: phone || undefined,
       });
 
-      login(data.token);
+      login(data.token, data.user);
 
       toast.success("Welcome to NxtStays!");
 

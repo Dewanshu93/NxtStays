@@ -38,7 +38,7 @@ export default function LoginPage() {
         password,
       });
 
-      login(data.token);
+      login(data.token, data.user);
 
       toast.success("Welcome back!");
 

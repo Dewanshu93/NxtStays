@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { Heart } from "lucide-react";
 import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
+import { useAuth } from "@/context/AuthContext";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,14 +16,13 @@ import {
 
 interface Property {
   _id: string;
-  image: string;
+  images: string[];
   title: string;
   rating: number;
-  location: string;
-  beds: number;
-  baths: number;
-  area: string;
-  price: string;
+  city: string;
+  locality: string;
+  propertyType: string;
+  price: number;
 }
 
 interface SavedProperty {
@@ -33,6 +34,8 @@ export default function SavedPropertiesPage() {
   const [properties, setProperties] = useState<Property[]>([]);
   const [savedProperties, setSavedProperties] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
+  const { user, loading: authLoading } = useAuth();
+  const navigate = useNavigate();
 
   const fetchSavedProperties = async () => {
     try {
@@ -54,8 +57,14 @@ export default function SavedPropertiesPage() {
   };
 
   useEffect(() => {
+    if (authLoading) return;
+    
+    if (!user) {
+      navigate("/login");
+      return;
+    }
     fetchSavedProperties();
-  }, []);
+  }, [user, authLoading, navigate]);
 
   const handleSave = async (propertyId: string) => {
     try {
@@ -83,7 +92,7 @@ export default function SavedPropertiesPage() {
     }
   };
 
-  if (loading) {
+  if (loading || authLoading) {
     return (
       <div className="p-6 text-center">
         Loading saved properties...
@@ -142,17 +151,16 @@ export default function SavedPropertiesPage() {
               </div>
 
               <p className="text-gray-600 text-xs">
-                {property.location}
+                {property.locality}, {property.city}
               </p>
 
               <p className="text-gray-600">
-                {property.beds} Beds • {property.baths} Baths •{" "}
-                {property.area}
+                {property.propertyType}
               </p>
 
               <div className="flex items-center justify-between mt-2">
                 <p className="text-gray-800 font-bold">
-                  {property.price}
+                  ₹{property.price}
                 </p>
 
                 <Button variant="secondary" size="sm">

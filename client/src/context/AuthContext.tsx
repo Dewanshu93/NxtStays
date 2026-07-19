@@ -11,7 +11,7 @@ interface User {
 interface AuthContextType {
   user: User | null;
   loading: boolean;
-  login: (token: string) => void;
+  login: (token: string, userData: User) => void;
   logout: () => void;
 }
 
@@ -36,14 +36,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  const login = (token: string) => {
+  const login = (token: string, userData: User) => {
     localStorage.setItem("token", token);
-    getMe()
-      .then((data) => setUser(data.user))
-      .catch(() => {
-        localStorage.removeItem("token");
-        setUser(null);
-      });
+    setUser(userData);
   };
 
   const logout = () => {
