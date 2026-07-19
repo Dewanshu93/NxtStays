@@ -3,6 +3,7 @@ import { Heart } from "lucide-react";
 import { toast } from "sonner";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "@/context/AuthContext";
+import LoadingScreen from "@/components/LoadingScreen";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -94,9 +95,7 @@ export default function SavedPropertiesPage() {
 
   if (loading || authLoading) {
     return (
-      <div className="p-6 text-center">
-        Loading saved properties...
-      </div>
+      <LoadingScreen message="Loading your saved properties..." />
     );
   }
 

@@ -22,6 +22,7 @@ import { getSavedProperties, removeSavedProperty, saveProperty, toggleSavedPrope
 import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import ViewDetailsDialog from "@/components/ViewDetailsDialog";
+import LoadingScreen from "@/components/LoadingScreen";
 
 
 
@@ -149,7 +150,7 @@ export default function ExploreStaysPage() {
 
   if (loading) {
     return (
-      <Spinner className="size-8 animate-spin" />
+      <LoadingScreen />
     );
   }
   return (
